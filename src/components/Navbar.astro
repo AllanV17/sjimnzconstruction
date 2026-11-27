@@ -1,20 +1,16 @@
 ---
+import NavLinks from './NavLinks.astro';
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const currentPath = Astro.url.pathname.replace(/\/$/, '');
-const links = [
-  { label: 'Home', href: base },
-  { label: 'About', href: `${base}about/` },
-  { label: 'Services', href: `${base}services/` },
-  { label: 'Contact Us', href: `${base}contact/` },
-];
 ---
 
-<header class="site-header">
+<header class:list={["site-header", { "site-header-light": light }]}>
   <div class="navbar">
     <a class="brand" href={`${base}`} aria-label="SJimnz Construction home">
       <picture>
         <source media="(max-width: 767px)" srcset={`${base}images/construction-mark-mobile.svg`} />
-        <img src={`${base}images/construction-mark.svg`} alt="" width="36" height="38" />
+        <img src={`${base}images/${light ? "construction-mark-mobile" : "construction-mark"}.svg`} alt="" width="36" height="38" />
       </picture>
       <span class="wordmark">
         <span class="brand-name">SJimnz</span>
@@ -23,9 +19,7 @@ const links = [
     </a>
 
     <nav class="desktop-nav" aria-label="Main navigation">
-      {links.map(({ label, href }) => (
-        <a href={href} aria-current={currentPath === href.replace(/\/$/, '') ? 'page' : undefined}>{label}</a>
-      ))}
+      <NavLinks />
     </nav>
 
     <a class="desktop-phone" href="tel:+12158003372">
@@ -38,9 +32,7 @@ const links = [
         <img src={`${base}images/menu.svg`} alt="" width="22" height="15.5" />
       </summary>
       <nav aria-label="Mobile navigation">
-        {links.map(({ label, href }) => (
-          <a href={href} aria-current={currentPath === href.replace(/\/$/, '') ? 'page' : undefined}>{label}</a>
-        ))}
+        <NavLinks />
         <a class="mobile-phone" href="tel:+12158003372">
           <span>Let’s talk about your home</span>
           <span>+1 (215) 800-3372</span>

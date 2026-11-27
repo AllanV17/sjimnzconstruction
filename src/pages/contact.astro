@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/interior.css';
+
+const description = "Whether you're planning a renovation or looking to refresh your space, we'd love to hear what you have in mind.";
+const email = 'info@sjimnzconstruction.com';
+const address = '499 W County Line Rd, Hatboro, PA 19040, USA';
+---
+<BaseLayout title="Contact Us | SJIMNZ Construction" description={description}>
+  <header class="interior-hero">
+    <p class="eyebrow section-label">Get in touch</p>
+    <div class="hero-columns">
+      <h1>Let's talk about<br />your project.</h1>
+      <div>
+        <p class="section-copy">{description}</p>
+        <p class="eyebrow supporting-label">Free estimates / Inspection visits</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="contact-layout">
+    <dl class="business-details">
+      <div>
+        <dt class="eyebrow">Give us a call</dt>
+        <dd><a href="tel:+12158003372">+1 (215) 800-3372</a></dd>
+      </div>
+      <div>
+        <dt class="eyebrow">Send us an email</dt>
+        <dd><a href={`mailto:${email}`}>{email}</a></dd>
+      </div>
+      <div>
+        <dt class="eyebrow">Find us</dt>
+        <dd><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}>{address} <span aria-hidden="true">↗</span></a></dd>
+      </div>
+      <div>
+        <dt class="eyebrow">Business hours</dt>
+        <dd>Monday – Friday: 8 AM – 5 PM<br />Saturday: 8 AM – 1 PM</dd>
+      </div>
+    </dl>
+
+    <form id="project-form" aria-labelledby="form-title" action={`mailto:${email}`} method="post" enctype="text/plain">
+      <h2 id="form-title">Tell us about your project.</h2>
+      <label>Full name <span>(required)</span>
+        <input name="Full name" autocomplete="name" required />
+      </label>
+      <label>Email address <span>(required)</span>
+        <input name="Email address" type="email" autocomplete="email" required />
+      </label>
+      <label>Phone number <span>(optional)</span>
+        <input name="Phone number" type="tel" autocomplete="tel" />
+      </label>
+      <label>Service of interest
+        <select name="Service of interest">
+          <option value="">Select a service</option>
+          <option>Kitchen renovation</option>
+          <option>Bathroom renovation</option>
+          <option>Drywall, spackle &amp; painting</option>
+          <option>Ceramic tile &amp; flooring</option>
+          <option>Other / Not sure yet</option>
+        </select>
+      </label>
+      <label>Project details <span>(required)</span>
+        <textarea name="Project details" rows="5" required></textarea>
+      </label>
+      <p id="email-note">This form opens your email application with your project details. You can also contact us directly by <a href="tel:+12158003372">phone</a> or <a href={`mailto:${email}`}>email</a>.</p>
+      <button class="button" type="submit" aria-describedby="email-note">Continue by email <span aria-hidden="true">↗</span></button>
+    </form>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#project-form');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const service = data.get('Service of interest');
+    const subject = service ? `Project inquiry: ${service}` : 'Project inquiry';
+    const body = Array.from(data)
+      .filter(([, value]) => value !== '')
+      .map(([label, value]) => `${label}: ${value}`)
+      .join('\n\n')
+      .replace(/\r?\n/g, '\r\n');
+    window.location.href = `${form.action}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+
+<style>
+  .supporting-label { margin-top: 20px; color: var(--accent); }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+    margin-inline: var(--gutter);
+    padding-bottom: clamp(64px, 7.8vw, 112px);
+  }
+  .business-details { margin: 0; }
+  .business-details div { padding-block: 24px; border-top: 1px solid #b8baae; }
+  dt { color: var(--accent); }
+  dd { margin: 10px 0 0; font-size: clamp(18px, 1.65vw, 24px); line-height: 1.5; letter-spacing: -.025em; }
+  dd a { overflow-wrap: anywhere; }
+  dd a:hover, dd a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+  form { background: #e5e5dc; padding: clamp(20px, 3.4vw, 52px); }
+  form h2#form-title { font-size: clamp(30px, 3.4vw, 50px); max-width: 16ch; margin-bottom: 32px; }
+  label { display: block; margin-bottom: 20px; font-size: 15px; font-weight: 600; }
+  label span, #email-note { font-weight: 400; color: #51554d; }
+  input, select, textarea {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    border: 1px solid #808479;
+    border-radius: 0;
+    color: inherit;
+    background: var(--ivory);
+    font: 400 16px/1.5 Inter, sans-serif;
+  }
+  textarea { resize: vertical; min-height: 7em; }
+  :is(input, select, textarea):hover { border-color: #51554d; }
+  :is(input, textarea):user-invalid { border: 2px solid var(--accent); }
+  :is(input, select, textarea, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  #email-note { font-size: 14px; line-height: 1.6; max-width: 52ch; }
+  #email-note a { text-decoration: underline; text-underline-offset: 2px; }
+  button { margin-top: 24px; cursor: pointer; border: 0; font-family: inherit; }
+  @media (max-width: 767px) {
+    .contact-layout { grid-template-columns: minmax(0, 1fr); }
+    button { width: 100%; }
+  }
+</style>

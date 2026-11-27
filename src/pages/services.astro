@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FinalCta from '../components/FinalCta.astro';
+import '../styles/interior.css';
+
+const base = import.meta.env.BASE_URL;
+const description = 'From complete renovations to everyday improvements, we help make your home more functional, comfortable, and personal.';
+const services = [
+  {
+    label: '01 / Renovations',
+    title: 'Kitchen & Bathroom Renovations',
+    photo: 'bathroom-vanity.webp',
+    alt: 'Double vanity beside a tiled wall in a finished bathroom',
+    copy: 'Thoughtful improvements that help the most-used spaces in your home work better for everyday life.',
+    items: ['Kitchen remodeling', 'Bathroom remodeling', 'Repairs and finishes'],
+  },
+  {
+    label: '02 / Interior finishes',
+    title: 'Drywall, Spackle & Painting',
+    photo: 'drywall-ceiling.webp',
+    alt: 'Prepared drywall seams along the ceiling of a room under renovation',
+    copy: 'From repairing damaged surfaces to applying the final coat of paint, we help give your interiors a clean, refreshed appearance.',
+    items: ['Drywall repair', 'Surface preparation', 'Interior painting'],
+  },
+];
+---
+<BaseLayout title="Services | SJIMNZ Construction" description={description}>
+  <header class="interior-hero">
+    <p class="eyebrow section-label">Our services</p>
+    <div class="hero-columns">
+      <h1>Better spaces.<br />Down to the details.</h1>
+      <p class="section-copy">{description}</p>
+    </div>
+  </header>
+  {services.map((service, index) => (
+    <section class:list={['interior-section', 'service-row', { reverse: index === 1 }]}>
+      <div class="service-title">
+        <p class="eyebrow section-label">{service.label}</p>
+        <h2>{service.title}</h2>
+      </div>
+      <img class="service-photo" src={base + 'images/projects/' + service.photo} alt={service.alt} width="768" height="1024" loading="lazy" />
+      <div class="service-details">
+        <p class="section-copy">{service.copy}</p>
+        <ul>{service.items.map(item => <li>{item}</li>)}</ul>
+        <a class="text-link" href={base + 'contact/'}>Request an estimate. <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  ))}
+  <section class="interior-section finishing">
+    <img src={base + 'images/projects/bathroom-tilework.webp'} alt="Veined wall tiles and a mosaic border above a freestanding bathtub" width="768" height="427" loading="lazy" />
+    <div>
+      <p class="eyebrow section-label">The finishing details</p>
+      <h2>Ceramic tile &amp; flooring.</h2>
+      <p class="section-copy">Ceramic tile and flooring improvements that bring a practical, finished look to your home.</p>
+    </div>
+  </section>
+  <FinalCta buttonLabel="Get a free estimate.">Ready to get started?</FinalCta>
+</BaseLayout>
