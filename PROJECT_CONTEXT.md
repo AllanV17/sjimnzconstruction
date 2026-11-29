@@ -20,7 +20,22 @@ About utiliza un encuadre panorámico a partir de 768 px y otra fotografía en m
 
 ## Recursos publicados
 
-El hero del Home utiliza `public/images/hero-modern-kitchen.webp`. Las marcas y los iconos SVG se sirven desde el mismo directorio. Las fotografías de trabajos se sirven desde `public/images/projects/`. La tabla identifica los originales del inventario del sitio de la empresa para reproducir los encuadres.
+### Identidad corporativa del 29 de noviembre de 2026
+
+El manual v1.1 establece «Sjimnz Construction LLC» para los textos y «Sjimnz Construction LLC.» dentro del logotipo. Los originales se consultan en `C:\Users\Allan\Desktop\Trabajo\Jimenez\Recursos\Manual de marca`. Los cinco archivos de `public/images/brand/` son copias directas del kit.
+
+- El Navbar claro usa `logo-principal.png` para preservar los degradados aprobados. En la comparación a 240 px, el SVG principal presenta diferencias de color en el tejado. El negativo `logo-blanco.svg` conserva la silueta y el nombre a escala de pantalla. Se utiliza en el Home a todos los anchos y en el Footer oscuro.
+- Los dos logotipos conservan la proporción 1178 × 563. Desde 1024 px, el logotipo mide 180 × 86 px en el Navbar y 192 × 91,8 px en el Footer. Estos anchos quedan por debajo de los 240 px recomendados por el manual para ajustar el peso visual de la marca. La cabecera mide 117 px y deja unos 15 px libres arriba y abajo. La fotografía, el sombreado y el texto del hero comparten la referencia de altura de la cabecera. Entre 768 y 1023 px, la cabecera conserva sus 156 px de alto.
+- Por debajo de 1024 px, Navbar y Footer comparten el ancho de marca mediante `clamp(112px, 20vw, 140px)`. Hasta 560 px mide 112 px y desde 700 px llega a 140 px. Es una excepción al mínimo recomendado de 240 px del manual. El Home móvil conserva la cabecera oscura superpuesta, con 15 px de espacio arriba y abajo y el control de menú de 44 × 44 px centrado. Los interiores móviles conservan la cabecera clara con el logo azul. El Footer mantiene 24 px entre el logotipo blanco y la navegación en móvil.
+- El navegador dispone de `favicon.svg` y `favicon.ico` (16, 32 y 48 px). El icono Apple es `favicon-180.png`. Todos los recursos usan el prefijo de GitHub Pages.
+
+La conservación del terracota, la paleta actual, Inter e IBM Plex Mono es provisional. La adopción de los colores complementarios del manual y de Montserrat queda pendiente de validación del cliente.
+
+En la validación de cierre se comprobó la compilación estática de las cuatro rutas en Chromium a 320, 390, 767, 768, 1023, 1024 y 1440 px. Se verificaron las variantes y dimensiones de ambos logotipos, las tres referencias de iconos, el enlace de salto al contenido y el recorrido por teclado de la navegación. El menú móvil abrió y cerró con clic y teclado. Las páginas mantuvieron el ancho de la ventana también con el menú abierto. Los cinco archivos publicados coincidieron por SHA-256 con los originales del kit.
+
+### Fotografías
+
+El hero del Home utiliza `public/images/hero-modern-kitchen.webp`. Las fotografías de trabajos se sirven desde `public/images/projects/`. La tabla identifica los originales del inventario del sitio de la empresa para reproducir los encuadres.
 
 | Uso | Archivo publicado | Original |
 | --- | --- | --- |

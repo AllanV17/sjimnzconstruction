@@ -20,7 +20,9 @@ const base = import.meta.env.BASE_URL;
     <meta name="viewport" content="width=device-width" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href={`${base}images/construction-mark.svg`} />
+    <link rel="icon" href={`${base}images/brand/favicon.ico`} sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href={`${base}images/brand/favicon.svg`} />
+    <link rel="apple-touch-icon" sizes="180x180" href={`${base}images/brand/favicon-180.png`} />
     <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
   </head>
   <body>

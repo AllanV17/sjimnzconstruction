@@ -7,15 +7,8 @@ const base = import.meta.env.BASE_URL;
 
 <header class:list={["site-header", { "site-header-light": light }]}>
   <div class="navbar">
-    <a class="brand" href={`${base}`} aria-label="SJimnz Construction home">
-      <picture>
-        <source media="(max-width: 767px)" srcset={`${base}images/construction-mark-mobile.svg`} />
-        <img src={`${base}images/${light ? "construction-mark-mobile" : "construction-mark"}.svg`} alt="" width="36" height="38" />
-      </picture>
-      <span class="wordmark">
-        <span class="brand-name">SJimnz</span>
-        <span class="brand-descriptor">CONSTRUCTION LLC</span>
-      </span>
+    <a class="brand" href={`${base}`}>
+      <img src={`${base}images/brand/${light ? "logo-principal.png" : "logo-blanco.svg"}`} alt="Sjimnz Construction LLC home" width="1178" height="563" />
     </a>
 
     <nav class="desktop-nav" aria-label="Main navigation">

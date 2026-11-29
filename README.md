@@ -1,6 +1,6 @@
-# SJIMNZ Construction
+# Sjimnz Construction LLC
 
-Sitio estático en inglés para presentar los servicios de remodelación residencial de SJIMNZ Construction LLC. La versión aprobada para la presentación de avances del 27 de noviembre de 2026 incluye cuatro páginas.
+Sitio estático en inglés para presentar los servicios de remodelación residencial de Sjimnz Construction LLC. La versión aprobada para la presentación de avances del 27 de noviembre de 2026 incluye cuatro páginas.
 
 | Página | Ruta | Contenido |
 | --- | --- | --- |
@@ -10,6 +10,8 @@ Sitio estático en inglés para presentar los servicios de remodelación residen
 | Contact Us | `/contact/` | Teléfono, correo, dirección, horarios y formulario que prepara un borrador de correo |
 
 ## Desarrollo local
+
+Las cuatro páginas usan los logotipos y favicon oficiales de `public/images/brand/`. La cabecera del Home y el pie usan el logotipo blanco. Las cabeceras interiores usan el principal en color. La paleta actual, Inter e IBM Plex Mono se conservan provisionalmente, pendientes de validación del cliente. Las dimensiones por ancho de pantalla y las excepciones al manual figuran en el [contexto del proyecto](PROJECT_CONTEXT.md#identidad-corporativa-del-29-de-noviembre-de-2026).
 
 El proyecto utiliza Astro, TypeScript y CSS nativo. Requiere Node.js 22.23.4 o superior y npm 9.6.5 o superior.
 
