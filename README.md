@@ -7,11 +7,11 @@ Sitio estático en inglés para presentar los servicios de remodelación residen
 | Home | `/` | Presentación, servicios, equipo, selección de trabajos y solicitud de presupuesto |
 | About | `/about/` | Empresa, dirección y proceso de trabajo |
 | Services | `/services/` | Renovaciones de cocinas y baños, acabados interiores, revestimientos y suelos |
-| Contact Us | `/contact/` | Teléfono, correo, dirección, horarios y formulario que prepara un borrador de correo |
+| Contact Us | `/contact/` | Contacto directo por teléfono y correo, dirección en Google Maps y horarios |
 
 ## Desarrollo local
 
-Las cuatro páginas usan los logotipos y favicon oficiales de `public/images/brand/`. La cabecera del Home y el pie usan el logotipo blanco. Las cabeceras interiores usan el principal en color. La paleta actual, Inter e IBM Plex Mono se conservan provisionalmente, pendientes de validación del cliente. Las dimensiones por ancho de pantalla y las excepciones al manual figuran en el [contexto del proyecto](PROJECT_CONTEXT.md#identidad-corporativa-del-29-de-noviembre-de-2026).
+Las cuatro páginas usan el logotipo blanco oficial en el Navbar y el Footer, y utilizan los favicons del símbolo blanco. Las cabeceras interiores tienen fondo carbón. El responsable del proyecto aprobó la paleta actual, incluido el terracota. Las dimensiones responsive y las excepciones al manual figuran en el [contexto del proyecto](PROJECT_CONTEXT.md#identidad-corporativa).
 
 El proyecto utiliza Astro, TypeScript y CSS nativo. Requiere Node.js 22.23.4 o superior y npm 9.6.5 o superior.
 
@@ -31,4 +31,4 @@ npm run preview
 
 Cada push a `main` activa el flujo de GitHub Actions que compila el sitio y publica el resultado de `dist/` en GitHub Pages. [Flujo de despliegue](.github/workflows/deploy.yml) · [Sitio publicado](https://allanv17.github.io/sjimnzconstruction/)
 
-La arquitectura compartida, la procedencia de las fotografías y el alcance provisional del formulario están documentados en el [contexto del proyecto](PROJECT_CONTEXT.md).
+La arquitectura compartida, la procedencia de las fotografías y la decisión de sustituir el formulario por enlaces de contacto directo están documentados en el [contexto del proyecto](PROJECT_CONTEXT.md).

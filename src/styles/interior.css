@@ -1,5 +1,3 @@
-.site-header-light { background: #f1f0e9; }
-.site-header-light .navbar { border-bottom: 1px solid #c4c6bb; }
 .interior-hero, .interior-section { padding: clamp(64px, 7.8vw, 112px) var(--gutter); }
 .interior-hero h1 { margin: 0; letter-spacing: -.045em; }
 .hero-columns, .story, .leadership {

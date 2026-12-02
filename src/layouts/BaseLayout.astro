@@ -20,15 +20,14 @@ const base = import.meta.env.BASE_URL;
     <meta name="viewport" content="width=device-width" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href={`${base}images/brand/favicon.ico`} sizes="16x16 32x32 48x48" />
-    <link rel="icon" type="image/svg+xml" sizes="any" href={`${base}images/brand/favicon.svg`} />
-    <link rel="apple-touch-icon" sizes="180x180" href={`${base}images/brand/favicon-180.png`} />
+    <link rel="icon" href={`${base}images/brand/favicon-blanco.ico`} sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" sizes="180x180" href={`${base}images/brand/favicon-blanco-180.png`} />
     <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class={home ? "home-shell" : "interior-shell"}>
-      <Navbar light={!home} />
+      <Navbar />
       <main id="main" tabindex="-1">
         <slot />
       </main>

@@ -1,4 +1,5 @@
 ---
+import { WHATSAPP_URL } from '../contact';
 interface Props {
   label?: string;
   description?: string;
@@ -6,7 +7,6 @@ interface Props {
   showPhone?: boolean;
 }
 const { label, description, buttonLabel = 'Get a free estimate', showPhone = false } = Astro.props;
-const base = import.meta.env.BASE_URL;
 ---
 <section class="home-section final-cta" aria-labelledby="contact-title">
   {label && <p class="eyebrow section-label">{label}</p>}
@@ -15,7 +15,13 @@ const base = import.meta.env.BASE_URL;
     <div class="cta-details">
       {description && <p class="section-copy">{description}</p>}
       <div class="contact-actions">
-        <a class="button" href={`${base}contact/`}>
+        <a
+          class="button"
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${buttonLabel.replace(/\.$/, '')} on WhatsApp`}
+        >
           {buttonLabel}
           <svg aria-hidden="true" width="19.2803" height="19.2803" viewBox="0 0 19.2803 19.2803" fill="none">
             <path d="M0.53033 18.75L18.5303 0.75M18.5303 17.4643V0.75H1.81604" stroke-width="1.5" stroke="currentColor" />

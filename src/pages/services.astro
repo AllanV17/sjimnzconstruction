@@ -1,4 +1,5 @@
 ---
+import { WHATSAPP_URL } from '../contact';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FinalCta from '../components/FinalCta.astro';
 import '../styles/interior.css';
@@ -42,7 +43,13 @@ const services = [
       <div class="service-details">
         <p class="section-copy">{service.copy}</p>
         <ul>{service.items.map(item => <li>{item}</li>)}</ul>
-        <a class="text-link" href={base + 'contact/'}>Request an estimate. <span aria-hidden="true">↗</span></a>
+        <a
+          class="text-link"
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Request an estimate for ${service.title} on WhatsApp`}
+        >Request an estimate. <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   ))}

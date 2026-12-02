@@ -43,7 +43,11 @@ a:focus-visible, summary:focus-visible {
 }
 .skip-link:focus-visible { transform: translateY(0); }
 .home-shell { position: relative; min-height: 872px; color: var(--ivory); }
-.site-header { position: relative; z-index: 2; }
+.site-header { position: relative; z-index: 2; color: var(--ivory); }
+.interior-shell .site-header {
+  background: #252923;
+  --nav-accent: color-mix(in srgb, var(--accent) 75%, var(--ivory));
+}
 .navbar {
   height: var(--navbar-height);
   padding-inline: var(--gutter);
@@ -56,14 +60,26 @@ a:focus-visible, summary:focus-visible {
 .brand { display: block; width: 240px; max-width: 100%; }
 .brand img { width: 100%; height: auto; }
 .desktop-nav { display: flex; gap: 32px; font-size: 16px; font-weight: 500; }
-.desktop-nav a:hover, .desktop-nav a[aria-current='page'] { font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.desktop-nav a:hover, .desktop-nav a[aria-current='page'] { font-weight: 500; text-decoration: underline; text-decoration-color: var(--nav-accent, var(--accent)); text-decoration-thickness: 2px; text-underline-offset: 8px; }
 nav a { display: inline-flex; align-items: center; min-height: 44px; }
 nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 nav a[aria-current='page'] { font-weight: 600; }
-.desktop-phone { display: flex; flex-direction: column; gap: 5px; align-items: flex-end; font-size: 18px; font-weight: 600; }
+.navbar-cta {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ivory);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 200ms;
+}
+.navbar-cta:hover { background: #893b25; text-decoration: none; }
 .eyebrow { font: 400 11px/1.5 'IBM Plex Mono', monospace; text-transform: uppercase; }
-.desktop-phone .eyebrow { opacity: .78; }
-.mobile-menu, .mobile-phone { display: none; }
+.mobile-menu { display: none; }
 .hero { position: relative; min-height: calc(872px - var(--navbar-height)); }
 .hero-intro { position: relative; z-index: 1; padding: calc(184px - var(--navbar-height)) var(--gutter) 120px; }
 .hero-intro > .eyebrow { margin-bottom: 26px; }
@@ -92,46 +108,53 @@ h1 { font-size: clamp(60px, 5.556vw, 92px); font-weight: 600; line-height: 1.05;
 @media (min-width: 768px) and (max-width: 1023px) {
   .navbar { gap: 20px; }
   .desktop-nav { gap: 16px; font-size: 14px; white-space: nowrap; }
-  .desktop-phone .eyebrow { display: none; }
-  .desktop-phone { font-size: 14px; white-space: nowrap; }
 }
 
 @media (max-width: 767px) {
   :root { --gutter: 24px; }
   .home-shell { min-height: 0; color: #252923; }
-  .navbar { height: 108px; padding-block: 14px; border: 0; }
-  .desktop-nav, .desktop-phone { display: none; }
+  .desktop-nav, .navbar > .navbar-cta { display: none; }
   .mobile-menu { display: block; flex-shrink: 0; }
   .mobile-menu summary { position: relative; display: flex; align-items: center; justify-content: center; width: 44px; min-height: 44px; cursor: pointer; list-style: none; }
   .mobile-menu summary::-webkit-details-marker { display: none; }
-  .mobile-menu[open] summary { background: #e5e5dc; }
+  .mobile-menu summary img { filter: brightness(0) invert(1); }
   .mobile-menu[open] summary img { visibility: hidden; }
   .mobile-menu[open] summary::before, .mobile-menu[open] summary::after { content: ''; position: absolute; width: 22px; height: 1.5px; background: currentColor; transform: rotate(45deg); }
   .mobile-menu[open] summary::after { transform: rotate(-45deg); }
-  .mobile-menu nav { position: absolute; left: 0; right: 0; top: 100%; display: flex; flex-direction: column; padding: 12px 24px; background: #f1f0e9; border-block: 1px solid #cdcec3; }
-  .mobile-menu nav a { min-height: 48px; font-size: 16px; }
-  .mobile-menu nav .mobile-phone { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 8px; padding-block: 16px; border-top: 1px solid #cdcec3; }
-  .mobile-phone span:first-child { font-size: 12px; color: var(--muted); }
+  .mobile-menu nav { display: flex; flex-direction: column; padding: 12px var(--gutter); background: #252923; border-top: 1px solid #51554d; }
+  .mobile-menu nav > a { min-height: 48px; font-size: 16px; }
+  .mobile-menu-action { margin-top: 8px; padding-block: 16px 4px; border-top: 1px solid #51554d; }
+  .mobile-menu-action .navbar-cta { width: 100%; }
   .home-shell .site-header {
     position: absolute;
     inset: 12px 12px auto;
     border-radius: 12px;
     background: rgb(37 41 35 / 90%);
-    color: var(--ivory);
   }
-  .home-shell .navbar { height: auto; padding: 15px 16px; }
-  .home-shell .mobile-menu summary img { filter: brightness(0) invert(1); }
+  .home-shell .navbar { height: auto; padding: 15px 16px; border: 0; }
   .home-shell .site-header:has(.mobile-menu[open]) { background: #252923; border-radius: 12px 12px 0 0; }
-  .home-shell .mobile-menu[open] summary { background: transparent; }
   .home-shell .mobile-menu nav {
+    position: absolute;
+    inset: 100% 0 auto;
     padding-inline: 16px;
-    background: #252923;
-    border: 0;
-    border-top: 1px solid #51554d;
     border-radius: 0 0 12px 12px;
   }
-  .home-shell .mobile-menu nav .mobile-phone { border-color: #51554d; }
-  .home-shell .mobile-phone span:first-child { color: #bfc3b7; }
+  .interior-shell .navbar {
+    display: grid;
+    --mobile-bar-height: 107px; /* 108px with the bottom border */
+    grid-template-rows: var(--mobile-bar-height) auto;
+    height: auto;
+    padding-block: 0;
+    gap: 0;
+    justify-content: stretch;
+    border-bottom: 1px solid #51554d;
+  }
+  .interior-shell .mobile-menu summary { position: absolute; top: calc(var(--mobile-bar-height) / 2); right: var(--gutter); translate: 0 -50%; }
+  .interior-shell .mobile-menu nav { margin-inline: calc(-1 * var(--gutter)); }
+  .interior-shell .mobile-menu nav > a:is(:hover, [aria-current="page"]) {
+    text-decoration: underline 2px var(--nav-accent);
+    text-underline-offset: 6px;
+  }
   .hero { min-height: 0; background: #252923; color: var(--ivory); }
   .hero-media { inset: 0 0 auto; height: clamp(360px, 110vw, 460px); }
   .hero-intro { padding: clamp(280px, 82vw, 360px) var(--gutter) 48px; }

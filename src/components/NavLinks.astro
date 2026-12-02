@@ -3,8 +3,8 @@ const base = import.meta.env.BASE_URL;
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
 const links = [
   { label: 'Home', href: base },
-  { label: 'About', href: `${base}about/` },
   { label: 'Services', href: `${base}services/` },
+  { label: 'About', href: `${base}about/` },
   { label: 'Contact Us', href: `${base}contact/` },
 ];
 ---
