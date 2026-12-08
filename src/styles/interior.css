@@ -34,7 +34,7 @@
 .story { align-items: start; grid-template-columns: 1fr 1fr; }
 .story h2 { max-width: 12ch; }
 .story .section-copy p + p { margin-top: 20px; }
-.leadership, .finishing, .service-row:not(.reverse) { background: #e5e5dc; }
+.leadership, .service-row:not(.reverse) { background: #e5e5dc; }
 .leadership { grid-template-columns: 1fr 1.6fr; align-items: baseline; }
 .leadership .section-label { margin: 0; }
 .leadership h2 { font-size: clamp(42px, 6vw, 88px); }
@@ -52,27 +52,17 @@
 }
 .service-row.reverse { grid-template: "title photo" auto "details photo" auto / 1fr 1.1fr; }
 .service-title { grid-area: title; align-self: end; }
-.service-title .section-label, .finishing .section-label { margin-bottom: 20px; }
+.service-title .section-label { margin-bottom: 20px; }
 .service-row h2 { font-size: clamp(36px, 3.8vw, 56px); }
 .service-photo { grid-area: photo; width: 100%; height: 100%; aspect-ratio: 1.15; object-fit: cover; }
 .service-details { grid-area: details; max-width: 46ch; }
 .service-details ul { list-style: none; padding: 0; margin: 24px 0 0; }
 .service-details li { border-bottom: 1px solid #c4c6bb; padding: 10px 0; }
-.finishing {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  align-items: center;
-  gap: clamp(36px, 5.5vw, 80px);
-  padding-block: clamp(48px, 5.2vw, 80px);
-}
-.finishing img { width: 100%; height: auto; aspect-ratio: 1.8; object-fit: cover; object-position: center 75%; }
-.finishing .section-copy { max-width: 48ch; }
-.finishing h2 { font-size: clamp(28px, 3.2vw, 46px); margin-bottom: 16px; }
 .interior-shell .cta-layout { align-items: center; }
 .interior-shell .contact-actions { margin: 0; }
 @media (max-width: 767px) {
   .interior-hero h1 { font-size: clamp(38px, 9vw, 58px); }
-  .hero-columns, .story, .leadership, .process, .finishing { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .hero-columns, .story, .leadership, .process { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .process li { padding: 0; }
   .process li + li { border-left: 0; border-top: 1px solid #c4c6bb; padding-top: 24px; }
   .service-row, .service-row.reverse { grid-template: "title" auto "photo" auto "details" auto / minmax(0, 1fr); }
