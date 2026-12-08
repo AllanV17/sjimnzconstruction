@@ -4,31 +4,60 @@ interface Props {
   label?: string;
   description?: string;
   buttonLabel?: string;
-  showPhone?: boolean;
+  variant?: 'home';
 }
-const { label, description, buttonLabel = 'Get a free estimate', showPhone = false } = Astro.props;
+const { label, description, buttonLabel = 'Get a free estimate', variant } = Astro.props;
+const isHome = variant === 'home';
 ---
-<section class="home-section final-cta" aria-labelledby="contact-title">
-  {label && <p class="eyebrow section-label">{label}</p>}
+<section class:list={['home-section', 'final-cta', { 'final-cta-home': isHome }]} aria-labelledby="contact-title">
+  {!isHome && label && <p class="eyebrow section-label">{label}</p>}
   <div class="cta-layout">
-    <h2 id="contact-title"><slot /></h2>
+    {isHome ? (
+      <div class="cta-message">
+        {label && <p class="eyebrow section-label">{label}</p>}
+        <h2 id="contact-title"><slot /></h2>
+        {description && <p class="section-copy">{description}</p>}
+      </div>
+    ) : (
+      <h2 id="contact-title"><slot /></h2>
+    )}
     <div class="cta-details">
-      {description && <p class="section-copy">{description}</p>}
+      {isHome ? <p class="eyebrow">Ready to get started?</p> : description && <p class="section-copy">{description}</p>}
       <div class="contact-actions">
         <a
-          class="button"
+          class={isHome ? 'editorial-button editorial-button--inverse' : 'button'}
           href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${buttonLabel.replace(/\.$/, '')} on WhatsApp`}
         >
           {buttonLabel}
-          <svg aria-hidden="true" width="19.2803" height="19.2803" viewBox="0 0 19.2803 19.2803" fill="none">
-            <path d="M0.53033 18.75L18.5303 0.75M18.5303 17.4643V0.75H1.81604" stroke-width="1.5" stroke="currentColor" />
-          </svg>
+          {isHome ? (
+            <span class="editorial-button-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 15 12-12M6 3h9v9" />
+              </svg>
+            </span>
+          ) : (
+            <svg aria-hidden="true" width="19.2803" height="19.2803" viewBox="0 0 19.2803 19.2803" fill="none">
+              <path d="M0.53033 18.75L18.5303 0.75M18.5303 17.4643V0.75H1.81604" stroke-width="1.5" stroke="currentColor" />
+            </svg>
+          )}
         </a>
-        {showPhone && <a class="contact-phone" href="tel:+12158003372">+1 (215) 800-3372</a>}
       </div>
+      {isHome && (
+        <div class="cta-call">
+          <a class="contact-phone" href="tel:+12158003372">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 2h4l2 5-3 2a15 15 0 0 0 9 9l2-3 5 2v4a1 1 0 0 1-1 1C10.5 22 2 13.5 2 3a1 1 0 0 1 1-1Z" />
+            </svg>
+            <span>
+              <span class="cta-phone-label">Prefer to call?</span>
+              <span class="cta-phone-number">+1 (215) 800-3372</span>
+            </span>
+          </a>
+        </div>
+      )}
     </div>
   </div>
 </section>

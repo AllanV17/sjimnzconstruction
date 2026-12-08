@@ -10,14 +10,18 @@ const base = import.meta.env.BASE_URL;
     <div class="hero-details">
       <p class="hero-description">From kitchens and bathrooms to the finishing details, Sjimnz Construction LLC helps turn the home you have into the home you need.</p>
       <a
-        class="button"
+        class="editorial-button editorial-button--primary"
         href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Get a free estimate on WhatsApp"
       >
         Get a free estimate
-        <img src={`${base}images/arrow.svg`} alt="" width="19.2803" height="19.2803" />
+        <span class="editorial-button-arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 15 12-12M6 3h9v9" />
+          </svg>
+        </span>
       </a>
       <p class="hero-note eyebrow">Free estimates / Inspection visits</p>
     </div>

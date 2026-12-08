@@ -9,6 +9,7 @@ const description = 'From complete renovations to everyday improvements, we help
 const services = [
   {
     label: '01 / Renovations',
+    id: 'renovations',
     title: 'Kitchen & Bathroom Renovations',
     photo: 'bathroom-vanity.webp',
     alt: 'Double vanity beside a tiled wall in a finished bathroom',
@@ -17,6 +18,7 @@ const services = [
   },
   {
     label: '02 / Interior finishes',
+    id: 'interior-finishes',
     title: 'Drywall, Spackle & Painting',
     photo: 'drywall-ceiling.webp',
     alt: 'Prepared drywall seams along the ceiling of a room under renovation',
@@ -34,7 +36,7 @@ const services = [
     </div>
   </header>
   {services.map((service, index) => (
-    <section class:list={['interior-section', 'service-row', { reverse: index === 1 }]}>
+    <section id={service.id} class:list={['interior-section', 'service-row', { reverse: index === 1 }]}>
       <div class="service-title">
         <p class="eyebrow section-label">{service.label}</p>
         <h2>{service.title}</h2>
@@ -53,7 +55,7 @@ const services = [
       </div>
     </section>
   ))}
-  <section class="interior-section finishing">
+  <section id="tile-flooring" class="interior-section finishing">
     <img src={base + 'images/projects/bathroom-tilework.webp'} alt="Veined wall tiles and a mosaic border above a freestanding bathtub" width="768" height="427" loading="lazy" />
     <div>
       <p class="eyebrow section-label">The finishing details</p>

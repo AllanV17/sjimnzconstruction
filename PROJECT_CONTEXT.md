@@ -16,6 +16,8 @@ El cliente aprobó Home, About, Services y Contact Us para la presentación de a
 
 La paleta clara, el terracota, los separadores finos y las fotografías amplias proceden de la identidad aprobada del Home. Inter se usa para títulos y texto, e IBM Plex Mono para etiquetas. Ambas fuentes se sirven desde el proyecto con sus licencias en `public/fonts/`. [Referencia original del Home](https://www.figma.com/design/fmWXkYn5oN9KKf4nukXSyK/Tiki-Hostal?node-id=232-1679)
 
+Home pasa directamente de About al CTA final tras retirar Selected work. El CTA de Home usa una variante del componente compartido con presupuesto por WhatsApp y llamada directa. Las tres fotografías de Selected work se conservan en `public/images/projects/` para una futura galería en About.
+
 About utiliza un encuadre panorámico a partir de 768 px y otra fotografía en móvil. El bloque de dirección de Sergio J. Jimenez es tipográfico. Services alterna los dos servicios principales y conserva en móvil el orden de título, fotografía, descripción y enlace. El bloque de revestimientos mantiene una imagen amplia y una jerarquía tipográfica secundaria.
 
 ## Recursos publicados
@@ -33,13 +35,15 @@ El responsable del proyecto aprobó definitivamente la paleta actual, incluido e
 
 ### Fotografías
 
-El hero del Home utiliza `public/images/hero-modern-kitchen.webp`. Las fotografías de trabajos se sirven desde `public/images/projects/`. La tabla identifica los originales del inventario del sitio de la empresa para reproducir los encuadres.
+El hero del Home utiliza `public/images/hero-modern-kitchen.webp`. Las fotografías de trabajos se sirven desde `public/images/projects/`. Las tarjetas de Services en Home usan imágenes ilustrativas aportadas como referencia, guardadas en `public/images/services/`. Estas imágenes de referencia representan los tipos de servicio ofrecidos.
 
 | Uso | Archivo publicado | Original |
 | --- | --- | --- |
 | Home, introducción | interior-wood-ceiling.webp | new-project1.jpeg |
-| Home, servicios | kitchen.jpeg y drywall.jpeg | Kitchen-4.jpeg y drywall-sjmnzconstruction.jpeg |
-| Home, galería | kitchen-detail.jpeg, bathroom.jpeg y staircase.jpg | Kitchen-7-1.jpeg, bathrooms-1.jpeg y staircase-Sjimnzconstruction.jpg |
+| Home, tarjeta de renovaciones | kitchen-renovation.webp (1200 × 800 px, 82 386 bytes) | Imagen ilustrativa de cocina adjunta |
+| Home, tarjeta de acabados | drywall-finishing.webp (1200 × 800 px, 82 544 bytes) | Imagen ilustrativa de drywall adjunta |
+| Home, tarjeta de revestimientos | bathroom-tile-and-flooring.webp (1200 × 800 px, 92 492 bytes) | Imagen ilustrativa de baño adjunta |
+| Reservadas para la futura galería de About | kitchen-detail.jpeg, bathroom.jpeg y staircase.jpg | Kitchen-7-1.jpeg, bathrooms-1.jpeg y staircase-Sjimnzconstruction.jpg |
 | About, escritorio y tablet | open-plan-room.webp | new-project17.jpeg |
 | About, móvil | finished-living-room.webp | new-project19.jpeg |
 | Services, renovaciones | bathroom-vanity.webp | bathrooms-4.jpeg |
