@@ -1,13 +1,15 @@
 # Sjimnz Construction LLC
 
-Sitio estático en inglés para presentar los servicios de remodelación residencial de Sjimnz Construction LLC. La versión aprobada para la presentación de avances del 27 de noviembre de 2026 incluye cuatro páginas.
+Sitio estático en inglés para presentar los servicios de remodelación residencial y el trabajo de Sjimnz Construction LLC.
 
 | Página | Ruta | Contenido |
 | --- | --- | --- |
-| Home | `/` | Presentación, servicios, equipo, selección de trabajos y solicitud de presupuesto |
-| About | `/about/` | Empresa, dirección y proceso de trabajo |
+| Home | `/` | Presentación, servicios, equipo y solicitud de presupuesto |
 | Services | `/services/` | Renovaciones de cocinas y baños, acabados interiores, revestimientos y suelos |
+| Our Work | `/our-work/` | Empresa, liderazgo, galería y proceso de trabajo |
 | Contact Us | `/contact/` | Contacto directo por teléfono y correo, dirección en Google Maps y horarios |
+
+La ruta anterior `/about/` redirige a `/our-work/`.
 
 ## Desarrollo local
 

@@ -1,19 +1,14 @@
 ---
 import { WHATSAPP_URL } from '../contact';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialButtonArrow from '../components/EditorialButtonArrow.astro';
 import FinalCta from '../components/FinalCta.astro';
-import '../styles/interior.css';
 
 const base = import.meta.env.BASE_URL;
 const description = 'From kitchen and bathroom renovations to drywall repairs, painting and tilework, we help make your home more functional, comfortable, and personal.';
-const serviceLinks = [
-  { id: 'renovations', title: 'Renovations' },
-  { id: 'interior-finishes', title: 'Interior finishes' },
-  { id: 'tile-flooring', title: 'Tile & flooring' },
-];
 const services = [
   {
-    label: '01 / Renovations',
+    category: 'Renovations',
     id: 'renovations',
     title: 'Kitchen & Bathroom Renovations',
     photo: 'bathroom-vanity.webp',
@@ -28,7 +23,7 @@ const services = [
     ],
   },
   {
-    label: '02 / Interior finishes',
+    category: 'Interior finishes',
     id: 'interior-finishes',
     title: 'Drywall, Spackle & Painting',
     photo: 'drywall-ceiling.webp',
@@ -45,7 +40,7 @@ const services = [
     ],
   },
   {
-    label: '03 / Tile & flooring',
+    category: 'Tile & flooring',
     id: 'tile-flooring',
     title: 'Ceramic Tile & Flooring',
     photo: 'bathroom-tilework.webp',
@@ -64,10 +59,10 @@ const services = [
       <p class="section-copy">{description}</p>
     </div>
     <nav class="service-links" aria-label="Service categories">
-      {serviceLinks.map(({ id, title }, index) => (
+      {services.map(({ id, category }, index) => (
         <a href={`#${id}`}>
           <span class="link-number" aria-hidden="true">0{index + 1}</span>
-          <span class="link-title">{title}</span>
+          <span class="link-title">{category}</span>
           <span class="link-arrow" aria-hidden="true">↘</span>
         </a>
       ))}
@@ -83,21 +78,16 @@ const services = [
         aria-label={`Request an estimate for ${service.title} on WhatsApp`}
       >
         Request an estimate
-        <span class="editorial-button-arrow" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m3 15 12-12M6 3h9v9" />
-          </svg>
-        </span>
+        <EditorialButtonArrow />
       </a>
     );
 
     return (
-      <section id={service.id} class:list={['interior-section', 'service-row', 'service-row--featured', {
-        reverse: index === 1,
+      <section id={service.id} class:list={['service-row', {
         'service-row--with-problems': service.problems,
       }]}>
         <div class="service-title">
-          <p class="eyebrow section-label">{service.label}</p>
+          <p class="eyebrow section-label">0{index + 1} / {service.category}</p>
           <h2>{service.title}</h2>
         </div>
         <img class="service-photo" src={base + 'images/projects/' + service.photo} alt={service.alt} width="768" height={service.photoHeight ?? 1024} loading="lazy" />
@@ -129,12 +119,15 @@ const services = [
       </section>
     );
   })}
-  <FinalCta buttonLabel="Get a free estimate.">Ready to get started?</FinalCta>
+  <FinalCta
+    label="Let's plan your project"
+    description="Tell us what your home needs. We'll help you take the next step."
+  >Ready to make a change?</FinalCta>
 </BaseLayout>
 
 <style>
-  .services-hero {
-    padding-block: clamp(36px, 4.45vw, 64px);
+  .services-hero, .service-row {
+    padding: clamp(36px, 4.45vw, 64px) var(--content-gutter);
   }
 
   .services-hero .section-label {
@@ -143,7 +136,6 @@ const services = [
 
   .services-hero .hero-columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
     gap: clamp(28px, 4vw, 58px);
   }
 
@@ -164,7 +156,7 @@ const services = [
     gap: clamp(12px, 1.4vw, 20px);
     margin-top: clamp(24px, 2.5vw, 36px);
     padding-top: clamp(20px, 2.25vw, 32px);
-    border-top: 1px solid #c4c6bb;
+    border-top: 1px solid var(--divider);
   }
 
   .service-links a {
@@ -174,8 +166,8 @@ const services = [
     gap: 8px 12px;
     min-height: clamp(112px, 10vw, 144px);
     padding: clamp(14px, 1.4vw, 20px);
-    border: 1px solid #d5d2c8;
-    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
     background: var(--ivory);
   }
 
@@ -213,49 +205,56 @@ const services = [
     outline-offset: 3px;
   }
 
-  .service-row--featured {
+  .service-row {
+    display: grid;
+    grid-template-areas: "photo title" "photo details";
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px clamp(28px, 4.45vw, 64px);
-    padding-block: clamp(36px, 4.45vw, 64px);
+    background: var(--surface-tinted);
   }
 
-  .service-row--featured .section-label { margin-bottom: 12px; }
+  .service-title { grid-area: title; align-self: end; }
+  .service-title .section-label { margin-bottom: 12px; }
 
-  .service-row--featured h2 {
+  .service-row h2 {
     max-width: 20ch;
     font-size: clamp(30px, 3.05vw, 44px);
     line-height: 1.12;
   }
 
-  .service-row--featured .service-photo {
+  .service-photo {
+    grid-area: photo;
     align-self: center;
+    width: 100%;
     height: auto;
     aspect-ratio: 4 / 3;
+    object-fit: cover;
     object-position: center 46%;
-    border-radius: 12px;
+    border-radius: var(--card-radius);
   }
 
-  .service-row--featured .service-details { max-width: none; }
-  .service-row--featured .section-copy { max-width: 48ch; line-height: 1.6; }
+  .service-details { grid-area: details; }
+  .service-details .section-copy { max-width: 48ch; line-height: 1.6; }
 
-  .service-row--featured .service-details h3 {
+  .service-details h3 {
     margin: 16px 0 0;
     font-size: 1rem;
     font-weight: 600;
   }
 
-  .service-row--featured .service-details ul { margin: 4px 0 0; }
+  .service-details ul { list-style: none; padding: 0; margin: 4px 0 0; }
 
-  .service-row--featured .service-details li {
+  .service-details li {
     display: flex;
     align-items: baseline;
     gap: 14px;
     padding-block: 12px;
+    border-bottom: 1px solid var(--divider);
     font-size: 15px;
     line-height: 1.4;
   }
 
-  .service-row--featured .service-details li::before {
+  .service-details li::before {
     content: '';
     flex: none;
     width: 5px;
@@ -265,29 +264,28 @@ const services = [
     transform: rotate(45deg);
   }
 
-  .service-row--featured .editorial-button { margin-top: 20px; }
+  .service-details .editorial-button { margin-top: 20px; }
 
-  .service-row--featured .editorial-button:focus-visible {
-    outline-color: #252923;
+  .service-row .editorial-button:focus-visible {
+    outline-color: var(--charcoal);
     outline-offset: 4px;
   }
 
-  .service-row--with-problems.reverse {
+  .service-row--with-problems {
     grid-template-areas:
       "title photo"
       "details photo"
       "problems problems"
       "estimate estimate";
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    background: #f1f0e9;
+    background: var(--canvas);
   }
 
   .drywall-problems {
     grid-area: problems;
     margin-top: clamp(8px, 1.4vw, 20px);
     padding: clamp(24px, 2.25vw, 32px);
-    border-radius: 12px;
-    background: #e5e5dc;
+    border-radius: var(--card-radius);
+    background: var(--surface-tinted);
   }
 
   .drywall-problems h3 {
@@ -305,7 +303,7 @@ const services = [
     list-style: none;
     margin: 20px 0 0;
     padding: 20px 0 0;
-    border-top: 1px solid #c4c6bb;
+    border-top: 1px solid var(--divider);
     font-size: 15px;
     line-height: 1.4;
   }
@@ -346,16 +344,14 @@ const services = [
 
     .link-number, .link-title, .link-arrow { grid-column: auto; }
 
-    .service-row--featured {
+    .service-row {
+      grid-template-areas: "title" "photo" "details";
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .service-row--with-problems.reverse {
+    .service-row--with-problems {
       grid-template-areas: "title" "photo" "details" "problems" "estimate";
-      grid-template-columns: minmax(0, 1fr);
     }
-
-    .service-row--featured .editorial-button { width: 100%; }
   }
 
   @media (max-width: 359px) {

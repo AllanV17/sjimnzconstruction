@@ -1,5 +1,6 @@
 ---
 import FinalCta from './FinalCta.astro';
+import { LICENSE_NUMBER } from '../contact';
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -11,8 +12,9 @@ const base = import.meta.env.BASE_URL;
         <h2 id="introduction-title">Big changes.<br />Finishing touches.<br /><span>All home.</span></h2>
         <p class="section-copy">Whether it's a complete renovation or a small improvement, we bring the same care and attention to every detail, creating spaces that feel right for the way you live.</p>
       </div>
-      <figure class="introduction-image">
+      <figure class="introduction-images">
         <img src={`${base}images/projects/interior-wood-ceiling.webp`} alt="Interior with dark ceiling beams, pendant lighting and large windows" width="768" height="845" loading="lazy" decoding="async" />
+        <img src={`${base}images/projects/kitchen-detail.jpeg`} alt="Kitchen island with bar stools and dark wood cabinetry" width="768" height="1024" loading="lazy" decoding="async" />
       </figure>
     </div>
   </section>
@@ -56,7 +58,7 @@ const base = import.meta.env.BASE_URL;
         <p class="eyebrow section-label">About Sjimnz Construction LLC</p>
         <h2 id="about-title">Your home is personal.<br />So is our approach.</h2>
         <p class="section-copy">We believe a successful home improvement starts with listening, clear communication, and care for the details that matter to you.</p>
-        <a class="text-link" href={`${base}about/`}>Get to know us <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href={`${base}our-work/`}>Meet us &amp; explore our work <span aria-hidden="true">↗</span></a>
       </div>
       <div class="company-person">
         <p class="eyebrow">The person behind the work</p>
@@ -92,15 +94,13 @@ const base = import.meta.env.BASE_URL;
           </svg>
           Contractor license
         </dt>
-        <dd>PA147397</dd>
+        <dd>{LICENSE_NUMBER}</dd>
       </div>
     </dl>
   </section>
 
   <FinalCta
-    variant="home"
     label="Let's talk about your home"
     description="Every great project starts with a conversation. Tell us what you have in mind."
-    buttonLabel="Get a free estimate."
   >Let's build on what you call home.</FinalCta>
 </div>

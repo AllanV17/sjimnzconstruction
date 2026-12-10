@@ -1,1 +1,10 @@
-export const WHATSAPP_URL = 'https://wa.me/12158003372';
+const phoneDigits = '12158003372';
+export const PHONE_NUMBER = '+1 (215) 800-3372';
+export const PHONE_URL = `tel:+${phoneDigits}`;
+export const WHATSAPP_URL = `https://wa.me/${phoneDigits}`;
+export const EMAIL_ADDRESS = 'info@sjimnzconstruction.com';
+export const EMAIL_URL = `mailto:${EMAIL_ADDRESS}`;
+export const STREET_ADDRESS = '499 W County Line Rd,';
+export const LOCALITY = 'Hatboro, PA 19040, USA';
+export const DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${STREET_ADDRESS} ${LOCALITY}`)}`;
+export const LICENSE_NUMBER = 'PA147397';

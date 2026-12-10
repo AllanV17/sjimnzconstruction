@@ -1,13 +1,14 @@
 ---
 import { WHATSAPP_URL } from '../contact';
+const { class: className } = Astro.props;
 ---
 
 <a
-  class="navbar-cta"
+  class:list={['navbar-cta', className]}
   href={WHATSAPP_URL}
   target="_blank"
   rel="noopener noreferrer"
   aria-label="Get in touch on WhatsApp"
 >
-  GET IN TOUCH
+  Get in touch
 </a>

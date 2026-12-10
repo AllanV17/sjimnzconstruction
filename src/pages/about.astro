@@ -1,58 +1,17 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import FinalCta from '../components/FinalCta.astro';
-import '../styles/interior.css';
-
-const description = 'At Sjimnz Construction LLC, we believe improving your home should begin with understanding what matters to you.';
-const steps = [
-  ['Listen', 'We start by understanding your ideas, priorities, and the needs of your home.'],
-  ['Build', 'We approach the work with care, precision, and attention to detail.'],
-  ['Finish', 'We focus on the finishing touches that bring the project together.'],
-];
+const destination = import.meta.env.BASE_URL + 'our-work/';
 ---
-<BaseLayout title="About | Sjimnz Construction LLC" description={description}>
-  <header class="interior-hero">
-    <p class="eyebrow section-label">About Sjimnz Construction LLC</p>
-    <div class="hero-columns">
-      <h1>Good work.<br />Personal approach.</h1>
-      <p class="section-copy">{description}</p>
-    </div>
-    <picture>
-      <source media="(min-width: 768px)" srcset={import.meta.env.BASE_URL + 'images/projects/open-plan-room.webp'} width="768" height="375" />
-      <img class="about-panorama" src={import.meta.env.BASE_URL + 'images/projects/finished-living-room.webp'} alt="Daylight across the wood floor of a spacious residential interior" width="768" height="1024" />
-    </picture>
-  </header>
-  <section class="interior-section story">
-    <div>
-      <p class="eyebrow section-label">Who we are</p>
-      <h2>A home is more than a project.</h2>
-    </div>
-    <div class="section-copy">
-      <p>Sjimnz Construction LLC provides residential remodeling and improvement services, from kitchen and bathroom renovations to drywall, painting, and interior finishes.</p>
-      <p>We approach each project with care, paying attention to the practical needs of homeowners and the details that make a space feel complete.</p>
-    </div>
-  </section>
-  <section class="interior-section leadership">
-    <p class="eyebrow section-label">The person behind the work</p>
-    <div>
-      <h2>Sergio J. Jimenez<span aria-hidden="true">.</span></h2>
-      <p class="eyebrow">CEO / Manager</p>
-    </div>
-  </section>
-  <section class="interior-section">
-    <div class="section-heading">
-      <p class="eyebrow section-label">Our process</p>
-      <h2>How we work.</h2>
-    </div>
-    <ol class="process">
-      {steps.map(([title, copy], index) => (
-        <li>
-          <span class="eyebrow" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-          <h3>{title}</h3>
-          <p class="section-copy">{copy}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-  <FinalCta buttonLabel="Get a free estimate.">Let's talk about your home.</FinalCta>
-</BaseLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta http-equiv="refresh" content={`0;url=${destination}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(destination, Astro.site)} />
+    <title>Our Work | Sjimnz Construction LLC</title>
+  </head>
+  <body>
+    <p>Continue to <a href={destination}>Our Work</a>.</p>
+  </body>
+</html>

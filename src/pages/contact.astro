@@ -1,102 +1,223 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import '../styles/interior.css';
+import EditorialButtonArrow from '../components/EditorialButtonArrow.astro';
+import { DIRECTIONS_URL, EMAIL_ADDRESS, EMAIL_URL, LOCALITY, PHONE_NUMBER, PHONE_URL, STREET_ADDRESS, WHATSAPP_URL } from '../contact';
 
 const description = "Every home has potential. Tell us what you have in mind and let's find the next step.";
-const email = 'info@sjimnzconstruction.com';
-const address = '499 W County Line Rd, Hatboro, PA 19040, USA';
 const channels = [
   {
-    label: '01 / Give us a call',
-    value: '+1 (215) 800-3372',
-    href: 'tel:+12158003372',
-    description: 'Talk to us about your plans and request a free estimate.',
-    action: 'Call us',
+    label: '01 / Message us',
+    title: "Let's chat.",
+    href: WHATSAPP_URL,
+    description: 'Tell us about your project, share your ideas or request a free estimate directly on WhatsApp.',
+    action: 'Chat on WhatsApp',
+    icon: 'M4 3h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7l-5 4V5a2 2 0 0 1 2-2ZM19 8h1a2 2 0 0 1 2 2v11l-5-4h-4a2 2 0 0 1-2-2',
+    featured: true,
   },
   {
-    label: '02 / Send us an email',
-    value: email,
-    href: `mailto:${email}`,
+    label: '02 / Give us a call',
+    title: 'Talk to us.',
+    value: PHONE_NUMBER,
+    href: PHONE_URL,
+    description: 'Talk to us about your plans and request a free estimate.',
+    action: 'Call us',
+    icon: 'M3 2h4l2 5-3 2a15 15 0 0 0 9 9l2-3 5 2v4a1 1 0 0 1-1 1C10.5 22 2 13.5 2 3a1 1 0 0 1 1-1Z',
+  },
+  {
+    label: '03 / Send us an email',
+    title: 'Write to us.',
+    value: EMAIL_ADDRESS,
+    href: EMAIL_URL,
     description: 'Share your ideas, questions, and project details with us.',
     action: 'Send an email',
+    icon: 'M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V6A1.5 1.5 0 0 1 4 4.5ZM3 6l9 7 9-7',
   },
 ];
 ---
 <BaseLayout title="Contact Us | Sjimnz Construction LLC" description={description}>
-  <header class="interior-hero">
-    <p class="eyebrow section-label">Get in touch</p>
-    <div class="hero-columns">
-      <h1>Let's talk about<br />your project.</h1>
-      <div>
-        <p class="section-copy">{description}</p>
-        <p class="eyebrow supporting-label">Free estimates / Inspection visits</p>
+  <header class="interior-hero contact-section contact-hero">
+    <div class="contact-inner">
+      <p class="eyebrow section-label">Get in touch</p>
+      <div class="hero-columns">
+        <h1>Let's talk about<br />your project.</h1>
+        <div>
+          <p class="section-copy">{description}</p>
+          <p class="eyebrow supporting-label">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="8" y="2" width="8" height="4" rx="1" />
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2m0 9 2.5 2.5L16 10" />
+            </svg>
+            Free estimates / Inspection visits
+          </p>
+        </div>
       </div>
     </div>
   </header>
 
-  <section class="interior-section direct-contact" aria-labelledby="conversation-title">
-    <p class="eyebrow section-label">Start with a conversation</p>
-    <h2 id="conversation-title">Good things start here.</h2>
-    <div class="contact-columns">
-      {channels.map((channel) => (
-        <div class="contact-channel">
-          <h3 class="eyebrow">{channel.label}</h3>
-          <a class="contact-value" href={channel.href}>{channel.value}</a>
-          <p class="section-copy">{channel.description}</p>
-          <a class="button" href={channel.href}>
-            {channel.action}
-            <img src={`${import.meta.env.BASE_URL}images/arrow.svg`} alt="" width="19" height="19" />
-          </a>
-        </div>
-      ))}
+  <section class="contact-section direct-contact" aria-labelledby="conversation-title">
+    <div class="contact-inner">
+      <div class="contact-heading">
+        <p class="eyebrow section-label">Start with a conversation</p>
+        <h2 id="conversation-title">Good things start here.</h2>
+      </div>
+      <div class="contact-columns">
+        {channels.map(({ label, title, value, href, description, action, icon, featured }) => (
+          <div class:list={['contact-channel', { 'contact-channel--featured': featured }]}>
+            <div>
+              <p class="eyebrow channel-label">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={icon} />
+                </svg>
+                {label}
+              </p>
+              <h3>{title}</h3>
+              {value && <a class="contact-value" href={href}>{value}</a>}
+              <p class="section-copy">{description}</p>
+            </div>
+            <a
+              class:list={['editorial-button', featured ? 'editorial-button--inverse' : 'editorial-button--primary']}
+              href={href}
+              target={featured ? '_blank' : undefined}
+              rel={featured ? 'noopener noreferrer' : undefined}
+            >
+              {action}
+              <EditorialButtonArrow />
+            </a>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="interior-section" aria-labelledby="location-title">
-    <p class="eyebrow section-label">Location &amp; hours</p>
-    <h2 id="location-title">Where to find us.</h2>
-    <div class="contact-columns">
-      <div>
-        <h3>Our location</h3>
-        <address class="section-copy">499 W County Line Rd,<br />Hatboro, PA 19040, USA</address>
-        <a class="text-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}>
-          Get directions <span aria-hidden="true">↗</span>
-        </a>
+  <section class="contact-section" aria-labelledby="location-title">
+    <div class="contact-inner">
+      <div class="contact-heading">
+        <p class="eyebrow section-label">Location &amp; hours</p>
+        <h2 id="location-title">Where to find us.</h2>
       </div>
-      <div>
-        <h3>Business hours</h3>
-        <p class="section-copy">Monday – Friday: 8 AM – 5 PM<br />Saturday: 8 AM – 1 PM</p>
+      <div class="contact-columns">
+        <div>
+          <h3 class="location-subtitle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+            Our location
+          </h3>
+          <address class="section-copy">{STREET_ADDRESS}<br />{LOCALITY}</address>
+          <a class="text-link directions-link" href={DIRECTIONS_URL}>
+            Get directions
+            <svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3 15 12-12M6 3h9v9" />
+            </svg>
+          </a>
+        </div>
+        <div>
+          <h3 class="location-subtitle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            Business hours
+          </h3>
+          <dl class="business-hours section-copy">
+            <div>
+              <dt>Monday – Friday</dt>
+              <dd><time datetime="08:00">8 AM</time> – <time datetime="17:00">5 PM</time></dd>
+            </div>
+            <div>
+              <dt>Saturday</dt>
+              <dd><time datetime="08:00">8 AM</time> – <time datetime="13:00">1 PM</time></dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .supporting-label { margin-top: 20px; color: var(--accent); }
-  .direct-contact { background: #e5e5dc; }
+  .contact-section { padding: clamp(30px, 3.6vw, 52px) var(--gutter); }
+  .contact-inner { max-width: var(--content-width); margin-inline: auto; }
+  .contact-section .section-label { margin-bottom: 10px; }
+  .contact-section .section-copy { font-size: clamp(15px, 1.25vw, 17px); line-height: 1.6; }
+  .contact-hero .hero-columns {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(16px, 3.5vw, 52px);
+  }
+  .contact-hero .section-copy { max-width: 40ch; }
+  .contact-hero h1 { font-size: clamp(37px, 4.65vw, 68px); line-height: 1.08; }
+  .supporting-label { display: flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--accent); }
+  .supporting-label svg { flex: none; }
+  .contact-heading { padding-bottom: 14px; border-bottom: 1px solid var(--divider); margin-bottom: 18px; }
+  .contact-heading h2 { font-size: clamp(28px, 3.3vw, 46px); line-height: 1.12; }
+  .direct-contact { background: var(--surface-tinted); }
   .contact-columns {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(24px, 4vw, 64px);
-    margin-top: clamp(28px, 3.5vw, 48px);
+    gap: clamp(14px, 2vw, 28px);
   }
-  .contact-columns > div { border-top: 1px solid #b8baae; padding-top: 24px; }
-  .contact-channel { display: flex; flex-direction: column; align-items: flex-start; }
-  h3 { margin: 0 0 12px; }
-  h3:not(.eyebrow) { font-size: clamp(22px, 2vw, 30px); font-weight: 500; }
-  h3.eyebrow { color: var(--accent); }
+  .contact-channel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: clamp(16px, 2.25vw, 32px);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+    background: var(--ivory);
+  }
+  .contact-channel--featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    align-items: center;
+    border-color: var(--charcoal);
+    background: var(--charcoal);
+    color: var(--ivory);
+  }
+  .channel-label { display: flex; align-items: center; gap: 10px; color: var(--accent); }
+  .contact-channel--featured .channel-label { color: var(--accent-on-dark); }
+  .contact-channel--featured .section-copy { color: #d5d7cd; max-width: 54ch; }
+  .contact-channel h3 {
+    margin: 8px 0 4px;
+    font-size: clamp(24px, 2.5vw, 36px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -.03em;
+  }
   .contact-value {
-    font-size: clamp(19px, 2.6vw, 42px);
+    display: inline-block;
+    padding-block: 4px;
+    color: #5b6056;
+    font-size: clamp(15px, 1.4vw, 19px);
     font-weight: 500;
-    letter-spacing: -.04em;
     overflow-wrap: anywhere;
   }
   .contact-value:hover { text-decoration: underline; }
-  .contact-channel p { margin-block: 12px 24px; }
-  .contact-channel .button { margin-top: auto; }
+  .contact-channel .section-copy { margin-top: 4px; }
+  .contact-channel .editorial-button--primary { margin-top: auto; min-width: 190px; }
+  .contact-channel .editorial-button--primary:focus-visible { outline-color: var(--charcoal); }
+  .contact-channel .editorial-button--inverse { width: min(100%, 320px); justify-self: end; }
+  .location-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 8px;
+    font-size: clamp(19px, 1.9vw, 26px);
+    font-weight: 600;
+  }
+  .location-subtitle svg { flex: none; color: var(--accent); }
   address { font-style: normal; }
+  .directions-link { margin-top: 8px; gap: 10px; }
+  .business-hours { margin: 0; }
+  .business-hours > div { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding-block: 8px; }
+  .business-hours > div:first-child { padding-top: 0; }
+  .business-hours > div + div { border-top: 1px solid var(--divider); }
+  .business-hours dd { margin: 0; color: var(--charcoal); text-align: end; }
   @media (max-width: 767px) {
-    .contact-columns { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-    .contact-channel .button { width: 100%; justify-content: space-between; }
+    .contact-hero .hero-columns, .contact-columns, .contact-channel--featured { grid-template-columns: minmax(0, 1fr); }
+    .contact-channel .editorial-button { width: 100%; min-width: 0; }
+    .contact-columns:has(.business-hours) { row-gap: 24px; }
   }
 </style>

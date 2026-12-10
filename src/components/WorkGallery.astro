@@ -1,0 +1,190 @@
+---
+const photoPath = import.meta.env.BASE_URL + 'images/projects/';
+const photos = [
+  { file: 'kitchen-detail.jpeg', category: 'Kitchens', alt: 'Kitchen island with bar stools and dark wood cabinetry', width: 768, height: 1024 },
+  { file: 'bathroom.jpeg', category: 'Bathrooms', alt: 'Freestanding bathtub beside gray wall tile and a skylight', width: 768, height: 1024, position: 'center 76%' },
+  { file: 'staircase.jpg', category: 'Interiors', alt: 'Wooden staircase with dark treads and a timber handrail', width: 380, height: 410 },
+  { file: 'bathroom-vanity.webp', category: 'Bathrooms', alt: 'White double-sink vanity along a gray tiled wall', width: 768, height: 1024 },
+  { file: 'interior-wood-ceiling.webp', category: 'Interiors', alt: 'Sitting area with a wood ceiling, pendant lights and large windows', width: 768, height: 845 },
+  { file: 'drywall-ceiling.webp', category: 'Interiors', alt: 'Interior ceiling with recessed lights and drywall seams in progress', width: 768, height: 1024 },
+];
+const categories = ['All', ...new Set(photos.map(({ category }) => category))];
+---
+<div class="work-gallery">
+  <div class="gallery-filters" role="group" aria-label="Filter photographs" hidden>
+    {categories.map((category) => (
+      <button type="button" data-filter={category} aria-pressed={category === 'All'} aria-controls="work-photos">{category}</button>
+    ))}
+  </div>
+  <p class="gallery-status" role="status"></p>
+  <ul id="work-photos" class="gallery-grid" role="list">
+    {photos.map(({ file, category, alt, width, height, position }) => (
+      <li data-category={category}>
+        <a href={photoPath + file}>
+          <img src={photoPath + file} alt={alt} width={width} height={height} style={position && { objectPosition: position }} loading="lazy" decoding="async" />
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <dialog class="gallery-viewer" aria-labelledby="viewer-title">
+    <div class="viewer-header">
+      <h3 id="viewer-title">Project photos</h3>
+      <form method="dialog">
+        <button type="submit" autofocus>Close</button>
+      </form>
+    </div>
+    <img class="viewer-image" src={photoPath + photos[0].file} alt="" loading="lazy" />
+    <div class="viewer-controls">
+      <button type="button" data-step="-1" aria-label="Previous photograph">←</button>
+      <p class="viewer-position" aria-hidden="true"></p>
+      <p class="gallery-status viewer-description" role="status"></p>
+      <button type="button" data-step="1" aria-label="Next photograph">→</button>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('.work-gallery')!;
+  const filters = gallery.querySelector<HTMLElement>('.gallery-filters')!;
+  const filterButtons = [...filters.querySelectorAll<HTMLButtonElement>('button')];
+  const tiles = [...gallery.querySelectorAll<HTMLElement>('[data-category]')];
+  const links = tiles.map((tile) => tile.querySelector<HTMLAnchorElement>('a')!);
+  const status = gallery.querySelector<HTMLElement>('.gallery-status')!;
+  const viewer = gallery.querySelector<HTMLDialogElement>('dialog')!;
+  const image = viewer.querySelector<HTMLImageElement>('.viewer-image')!;
+  const position = viewer.querySelector<HTMLElement>('.viewer-position')!;
+  const description = viewer.querySelector<HTMLElement>('.viewer-description')!;
+  const steps = [...viewer.querySelectorAll<HTMLButtonElement>('[data-step]')];
+  let visibleLinks = links;
+  let current = 0;
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      filterButtons.forEach((filter) => filter.setAttribute('aria-pressed', String(filter === button)));
+      visibleLinks = links.filter((_, index) => {
+        const tile = tiles[index];
+        tile.hidden = button.dataset.filter !== 'All' && tile.dataset.category !== button.dataset.filter;
+        return !tile.hidden;
+      });
+      status.textContent = `${visibleLinks.length} ${visibleLinks.length === 1 ? 'photograph' : 'photographs'} shown`;
+    });
+  });
+
+  function showPhoto(index: number) {
+    current = (index + visibleLinks.length) % visibleLinks.length;
+    const link = visibleLinks[current];
+    image.src = link.href;
+    image.alt = link.querySelector('img')!.alt;
+    position.textContent = `${current + 1} of ${visibleLinks.length}`;
+    description.textContent = `${position.textContent}: ${image.alt}`;
+  }
+
+  links.forEach((link) => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      steps.forEach((button) => { button.disabled = visibleLinks.length < 2; });
+      showPhoto(visibleLinks.indexOf(link));
+      link.focus({ preventScroll: true });
+      viewer.showModal();
+    });
+  });
+
+  steps.forEach((button) => {
+    button.addEventListener('click', () => showPhoto(current + Number(button.dataset.step)));
+  });
+  viewer.addEventListener('keydown', (event) => {
+    if (visibleLinks.length < 2 || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+    event.preventDefault();
+    showPhoto(current + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+  filters.hidden = false;
+</script>
+
+<style>
+  .gallery-filters:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .gallery-filters button { padding-inline: 11px; }
+  button {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 14px;
+    border: 1px solid #bcbab0;
+    border-radius: 999px;
+    background: var(--ivory);
+    color: var(--charcoal);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  .gallery-filters button[aria-pressed='true'] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--ivory);
+  }
+  button:focus-visible, .gallery-grid a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .gallery-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.3vw, 18px);
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+  }
+  .gallery-grid a {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--card-radius);
+    background: #c4baa5;
+  }
+  .gallery-grid a[aria-haspopup] { cursor: zoom-in; }
+  .gallery-grid img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 200ms ease;
+  }
+  @media (hover: hover) {
+    .gallery-grid a:hover img { transform: scale(1.035); }
+  }
+  @media (max-width: 1023px) {
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 379px) {
+    .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  .gallery-viewer {
+    width: min(800px, calc(100% - 24px));
+    max-height: calc(100dvh - 24px);
+    padding: clamp(12px, 2vw, 24px);
+    border: 1px solid var(--divider-on-dark);
+    border-radius: var(--card-radius);
+    background: var(--charcoal);
+    color: var(--ivory);
+  }
+  .gallery-viewer::backdrop { background: rgb(15 17 14 / 80%); }
+  .viewer-header, .viewer-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .viewer-header h3 { margin: 0; font-size: clamp(18px, 2vw, 24px); }
+  .viewer-image { width: 100%; height: auto; max-height: min(64dvh, 680px); margin-block: 12px; object-fit: contain; }
+  .viewer-controls button:disabled { opacity: .6; cursor: default; }
+  .gallery-viewer button:focus-visible { outline-color: var(--ivory); }
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-grid img { transition: none; }
+    .gallery-grid a:hover img { transform: none; }
+  }
+</style>
