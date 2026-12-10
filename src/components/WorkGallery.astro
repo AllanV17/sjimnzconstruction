@@ -1,12 +1,21 @@
 ---
-const photoPath = import.meta.env.BASE_URL + 'images/projects/';
+import { projectPhotos } from '../project-photos';
+
 const photos = [
-  { file: 'kitchen-detail.jpeg', category: 'Kitchens', alt: 'Kitchen island with bar stools and dark wood cabinetry', width: 768, height: 1024 },
-  { file: 'bathroom.jpeg', category: 'Bathrooms', alt: 'Freestanding bathtub beside gray wall tile and a skylight', width: 768, height: 1024, position: 'center 76%' },
-  { file: 'staircase.jpg', category: 'Interiors', alt: 'Wooden staircase with dark treads and a timber handrail', width: 380, height: 410 },
-  { file: 'bathroom-vanity.webp', category: 'Bathrooms', alt: 'White double-sink vanity along a gray tiled wall', width: 768, height: 1024 },
-  { file: 'interior-wood-ceiling.webp', category: 'Interiors', alt: 'Sitting area with a wood ceiling, pendant lights and large windows', width: 768, height: 845 },
-  { file: 'drywall-ceiling.webp', category: 'Interiors', alt: 'Interior ceiling with recessed lights and drywall seams in progress', width: 768, height: 1024 },
+  { ...projectPhotos['0024'], category: 'Kitchens' },
+  { ...projectPhotos['0053'], category: 'Kitchens' },
+  { ...projectPhotos['0039'], category: 'Kitchens' },
+  { ...projectPhotos['0048'], category: 'Kitchens' },
+  { ...projectPhotos['0025'], category: 'Bathrooms' },
+  { ...projectPhotos['0032'], category: 'Bathrooms', position: 'center 62%' },
+  { ...projectPhotos['0044'], category: 'Bathrooms' },
+  { ...projectPhotos['0026'], category: 'Bathrooms' },
+  { ...projectPhotos['0045'], category: 'Bathrooms', position: 'center bottom' },
+  { ...projectPhotos['0031'], category: 'Interiors' },
+  { ...projectPhotos['0042'], category: 'Interiors' },
+  { ...projectPhotos['0052'], category: 'Interiors' },
+  { ...projectPhotos['0035'], category: 'Interiors' },
+  { ...projectPhotos['0033'], category: 'Interiors' },
 ];
 const categories = ['All', ...new Set(photos.map(({ category }) => category))];
 ---
@@ -18,10 +27,10 @@ const categories = ['All', ...new Set(photos.map(({ category }) => category))];
   </div>
   <p class="gallery-status" role="status"></p>
   <ul id="work-photos" class="gallery-grid" role="list">
-    {photos.map(({ file, category, alt, width, height, position }) => (
+    {photos.map(({ category, position, ...photo }) => (
       <li data-category={category}>
-        <a href={photoPath + file}>
-          <img src={photoPath + file} alt={alt} width={width} height={height} style={position && { objectPosition: position }} loading="lazy" decoding="async" />
+        <a href={photo.src}>
+          <img {...photo} style={position && { objectPosition: position }} loading="lazy" decoding="async" />
         </a>
       </li>
     ))}
@@ -34,7 +43,7 @@ const categories = ['All', ...new Set(photos.map(({ category }) => category))];
         <button type="submit" autofocus>Close</button>
       </form>
     </div>
-    <img class="viewer-image" src={photoPath + photos[0].file} alt="" loading="lazy" />
+    <img class="viewer-image" src={photos[0].src} alt="" loading="lazy" />
     <div class="viewer-controls">
       <button type="button" data-step="-1" aria-label="Previous photograph">←</button>
       <p class="viewer-position" aria-hidden="true"></p>

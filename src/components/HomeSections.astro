@@ -1,6 +1,7 @@
 ---
 import FinalCta from './FinalCta.astro';
-import { LICENSE_NUMBER } from '../contact';
+import { COMPANY_LOCATION, LICENSE_NUMBER } from '../contact';
+import { projectPhotos } from '../project-photos';
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -13,8 +14,8 @@ const base = import.meta.env.BASE_URL;
         <p class="section-copy">Whether it's a complete renovation or a small improvement, we bring the same care and attention to every detail, creating spaces that feel right for the way you live.</p>
       </div>
       <figure class="introduction-images">
-        <img src={`${base}images/projects/interior-wood-ceiling.webp`} alt="Interior with dark ceiling beams, pendant lighting and large windows" width="768" height="845" loading="lazy" decoding="async" />
-        <img src={`${base}images/projects/kitchen-detail.jpeg`} alt="Kitchen island with bar stools and dark wood cabinetry" width="768" height="1024" loading="lazy" decoding="async" />
+        <img {...projectPhotos['0052']} style="object-position: 51% center" loading="lazy" decoding="async" />
+        <img {...projectPhotos['0053']} loading="lazy" decoding="async" />
       </figure>
     </div>
   </section>
@@ -30,21 +31,21 @@ const base = import.meta.env.BASE_URL;
     <div class="services-layout">
       <article class="service-feature">
         <img src={`${base}images/services/kitchen-renovation.webp`} alt="Illustrative kitchen with dark cabinetry, light countertops and herringbone wood flooring" width="1200" height="800" loading="lazy" decoding="async" />
-        <p class="eyebrow">01 / Renovations</p>
+        <p class="eyebrow">Renovations</p>
         <h3>Kitchen &amp; Bathroom Renovations</h3>
         <p class="section-copy">Thoughtful renovations for more functional, comfortable spaces suited to your home.</p>
         <a class="text-link" href={`${base}services/#renovations`}>Explore renovations <span aria-hidden="true">↗</span></a>
       </article>
       <article class="service-feature">
-        <img src={`${base}images/services/drywall-finishing.webp`} alt="Illustrative room with unfinished drywall, a blue ladder and painting tools" width="1200" height="800" loading="lazy" decoding="async" />
-        <p class="eyebrow">02 / Interior finishes</p>
+        <img {...projectPhotos['0035']} loading="lazy" decoding="async" />
+        <p class="eyebrow">Interior finishes</p>
         <h3>Drywall, Spackle &amp; Painting</h3>
         <p class="section-copy">From surface preparation to finishing coats, we help bring a clean, refreshed look to your interiors.</p>
         <a class="text-link" href={`${base}services/#interior-finishes`}>Explore finishing services <span aria-hidden="true">↗</span></a>
       </article>
       <article class="service-feature">
-        <img src={`${base}images/services/bathroom-tile-and-flooring.webp`} alt="Illustrative bathroom with a glass-enclosed tiled shower and large-format floor tiles" width="1200" height="800" loading="lazy" decoding="async" />
-        <p class="eyebrow">03 / Tile &amp; flooring</p>
+        <img {...projectPhotos['0031']} loading="lazy" decoding="async" />
+        <p class="eyebrow">Tile &amp; flooring</p>
         <h3>Ceramic Tile &amp; Flooring</h3>
         <p class="section-copy">Practical surfaces and refined finishes that bring comfort and character to your home.</p>
         <a class="text-link" href={`${base}services/#tile-flooring`}>Explore tile &amp; flooring <span aria-hidden="true">↗</span></a>
@@ -64,7 +65,7 @@ const base = import.meta.env.BASE_URL;
         <p class="eyebrow">The person behind the work</p>
         <p class="person-name">Sergio J.<br />Jimenez<span aria-hidden="true">.</span></p>
         <p class="eyebrow person-role">CEO / Manager</p>
-        <p class="person-company">Sjimnz Construction LLC<br />Hatboro, Pennsylvania</p>
+        <p class="person-company">Sjimnz Construction LLC<br />{COMPANY_LOCATION}</p>
       </div>
     </div>
     <dl class="about-trust">

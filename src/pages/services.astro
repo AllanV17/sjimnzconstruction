@@ -3,16 +3,16 @@ import { WHATSAPP_URL } from '../contact';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EditorialButtonArrow from '../components/EditorialButtonArrow.astro';
 import FinalCta from '../components/FinalCta.astro';
+import ServiceCarousel from '../components/ServiceCarousel.astro';
+import type { projectPhotos } from '../project-photos';
 
-const base = import.meta.env.BASE_URL;
 const description = 'From kitchen and bathroom renovations to drywall repairs, painting and tilework, we help make your home more functional, comfortable, and personal.';
 const services = [
   {
     category: 'Renovations',
     id: 'renovations',
     title: 'Kitchen & Bathroom Renovations',
-    photo: 'bathroom-vanity.webp',
-    alt: 'Double vanity beside a tiled wall in a finished bathroom',
+    photoIds: ['0024', '0039', '0048', '0025', '0032', '0044'],
     copy: 'Thoughtful renovations and repairs that bring new life to the spaces you use every day.',
     items: [
       'Kitchen renovations',
@@ -26,8 +26,7 @@ const services = [
     category: 'Interior finishes',
     id: 'interior-finishes',
     title: 'Drywall, Spackle & Painting',
-    photo: 'drywall-ceiling.webp',
-    alt: 'Prepared drywall seams along the ceiling of a room under renovation',
+    photoIds: ['0035', '0033', '0023', '0055'],
     copy: "From damaged walls to the final coat of paint, we help restore and refresh your home's interior surfaces.",
     items: ['Drywall repair', 'Spackling and surface preparation', 'Interior painting', 'Finishing touches'],
     problems: [
@@ -43,13 +42,11 @@ const services = [
     category: 'Tile & flooring',
     id: 'tile-flooring',
     title: 'Ceramic Tile & Flooring',
-    photo: 'bathroom-tilework.webp',
-    photoHeight: 427,
-    alt: 'Veined wall tiles and a mosaic border above a freestanding bathtub',
+    photoIds: ['0031', '0042', '0041', '0045', '0026'],
     copy: 'Practical surfaces and carefully finished details that complement the character of your home.',
     items: ['Ceramic tilework', 'Flooring improvements', 'Interior surface finishes'],
   },
-];
+] satisfies { photoIds: (keyof typeof projectPhotos)[]; [key: string]: unknown }[];
 ---
 <BaseLayout title="Services | Sjimnz Construction LLC" description={description}>
   <header class="interior-hero services-hero">
@@ -58,17 +55,8 @@ const services = [
       <h1>Better spaces.<br />Down to the details.</h1>
       <p class="section-copy">{description}</p>
     </div>
-    <nav class="service-links" aria-label="Service categories">
-      {services.map(({ id, category }, index) => (
-        <a href={`#${id}`}>
-          <span class="link-number" aria-hidden="true">0{index + 1}</span>
-          <span class="link-title">{category}</span>
-          <span class="link-arrow" aria-hidden="true">↘</span>
-        </a>
-      ))}
-    </nav>
   </header>
-  {services.map((service, index) => {
+  {services.map((service) => {
     const estimate = (
       <a
         class="editorial-button editorial-button--primary"
@@ -87,10 +75,10 @@ const services = [
         'service-row--with-problems': service.problems,
       }]}>
         <div class="service-title">
-          <p class="eyebrow section-label">0{index + 1} / {service.category}</p>
-          <h2>{service.title}</h2>
+          <p class="eyebrow section-label">{service.category}</p>
+          <h2 id={`${service.id}-title`}>{service.title}</h2>
         </div>
-        <img class="service-photo" src={base + 'images/projects/' + service.photo} alt={service.alt} width="768" height={service.photoHeight ?? 1024} loading="lazy" />
+        <ServiceCarousel className="service-photo" labelId={`${service.id}-title`} photoIds={service.photoIds} />
         <div class="service-details">
           <p class="section-copy">{service.copy}</p>
           <h3>What we can help with</h3>
@@ -120,6 +108,7 @@ const services = [
     );
   })}
   <FinalCta
+    variant="editorial"
     label="Let's plan your project"
     description="Tell us what your home needs. We'll help you take the next step."
   >Ready to make a change?</FinalCta>
@@ -129,6 +118,8 @@ const services = [
   .services-hero, .service-row {
     padding: clamp(36px, 4.45vw, 64px) var(--content-gutter);
   }
+
+  .services-hero { padding-block-end: clamp(32px, 3.6vw, 52px); }
 
   .services-hero .section-label {
     margin-bottom: clamp(16px, 1.65vw, 24px);
@@ -150,61 +141,6 @@ const services = [
     line-height: 1.6;
   }
 
-  .service-links {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(12px, 1.4vw, 20px);
-    margin-top: clamp(24px, 2.5vw, 36px);
-    padding-top: clamp(20px, 2.25vw, 32px);
-    border-top: 1px solid var(--divider);
-  }
-
-  .service-links a {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-content: space-between;
-    gap: 8px 12px;
-    min-height: clamp(112px, 10vw, 144px);
-    padding: clamp(14px, 1.4vw, 20px);
-    border: 1px solid var(--card-border);
-    border-radius: var(--card-radius);
-    background: var(--ivory);
-  }
-
-  .link-number {
-    grid-column: 1 / -1;
-    color: var(--accent);
-    font: 400 14px/1.4 'IBM Plex Mono', monospace;
-  }
-
-  .link-title {
-    grid-column: 1 / -1;
-    font-size: clamp(16px, 1.55vw, 22px);
-    font-weight: 500;
-    line-height: 1.3;
-  }
-
-  .link-arrow {
-    grid-column: 2;
-    color: var(--accent);
-    font-size: 20px;
-    line-height: 1;
-  }
-
-  .service-links a:hover {
-    border-color: var(--accent);
-  }
-
-  .service-links a:hover .link-title {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  .service-links a:focus-visible {
-    outline-color: var(--accent);
-    outline-offset: 3px;
-  }
-
   .service-row {
     display: grid;
     grid-template-areas: "photo title" "photo details";
@@ -222,15 +158,9 @@ const services = [
     line-height: 1.12;
   }
 
-  .service-photo {
+  .service-row > :global(.service-photo) {
     grid-area: photo;
     align-self: center;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    object-position: center 46%;
-    border-radius: var(--card-radius);
   }
 
   .service-details { grid-area: details; }
@@ -325,24 +255,8 @@ const services = [
   }
 
   @media (max-width: 767px) {
-    .services-hero .hero-columns,
-    .service-links {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .services-hero .hero-columns { gap: 16px; }
+    .services-hero .hero-columns { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .services-hero h1 { font-size: clamp(30px, 8.72vw, 42px); }
-    .service-links { gap: 8px; }
-
-    .service-links a {
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      align-items: center;
-      align-content: center;
-      min-height: 52px;
-      padding: 10px 14px;
-    }
-
-    .link-number, .link-title, .link-arrow { grid-column: auto; }
 
     .service-row {
       grid-template-areas: "title" "photo" "details";

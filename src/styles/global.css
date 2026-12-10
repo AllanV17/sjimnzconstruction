@@ -372,6 +372,25 @@ h1 { font-size: clamp(60px, 5.556vw, 92px); font-weight: 600; line-height: 1.05;
 .cta-phone-label { display: block; margin-bottom: 4px; font-size: 14px; }
 .cta-phone-number { font-size: clamp(18px, 1.6vw, 22px); font-weight: 600; }
 .contact-phone:hover .cta-phone-number { text-decoration: underline; text-underline-offset: 4px; }
+
+.final-cta--editorial {
+  padding-block: clamp(40px, 4.8vw, 68px);
+  background: var(--canvas);
+  color: var(--charcoal);
+  text-align: center;
+}
+.final-cta--editorial .cta-layout { display: block; }
+.final-cta--editorial .section-label { margin-bottom: 12px; color: var(--accent); }
+.final-cta--editorial .cta-message h2 {
+  margin: 0 auto;
+  font-size: clamp(30px, 3.5vw, 48px);
+  letter-spacing: -.03em;
+}
+.final-cta--editorial .section-copy {
+  max-width: 50ch;
+  margin: 14px auto 0;
+  color: var(--muted);
+}
 .site-footer {
   --footer-secondary: #bfc3b7;
   --footer-accent: var(--accent-on-dark);
