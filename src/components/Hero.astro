@@ -7,9 +7,16 @@ const base = import.meta.env.BASE_URL;
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-intro">
     <p class="eyebrow">Residential remodeling &amp; construction</p>
-    <h1 id="hero-title">A better home.<br />Built around you.</h1>
+    <h1 id="hero-title">
+      A better home.
+      <br />
+      Built around you.
+    </h1>
     <div class="hero-details">
-      <p class="hero-description">From kitchens and bathrooms to the finishing details, Sjimnz Construction LLC helps turn the home you have into the home you need.</p>
+      <p class="hero-description">
+        From kitchens and bathrooms to the finishing details, Sjimnz Construction LLC helps turn the
+        home you have into the home you need.
+      </p>
       <a
         class="editorial-button editorial-button--primary"
         href={WHATSAPP_URL}
@@ -25,7 +32,18 @@ const base = import.meta.env.BASE_URL;
   </div>
   <figure class="hero-media">
     <picture>
-      <img src={`${base}images/hero-modern-kitchen.webp`} alt="Contemporary kitchen and dining area with a wood ceiling, dark cabinets and large windows" fetchpriority="high" width="1672" height="941" />
+      <source
+        media="(max-width: 767px)"
+        srcset={`${base}images/hero-modern-kitchen-864.webp 864w, ${base}images/hero-modern-kitchen.webp 1672w`}
+        sizes="clamp(640px, 195.5vw, 818px)"
+      />
+      <img
+        src={`${base}images/hero-modern-kitchen.webp`}
+        alt="Contemporary kitchen and dining area with a wood ceiling, dark cabinets and large windows"
+        fetchpriority="high"
+        width="1672"
+        height="941"
+      />
     </picture>
   </figure>
 </section>

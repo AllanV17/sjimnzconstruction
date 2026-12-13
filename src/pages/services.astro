@@ -1,12 +1,13 @@
 ---
-import { WHATSAPP_URL } from '../contact';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EditorialButtonArrow from '../components/EditorialButtonArrow.astro';
 import FinalCta from '../components/FinalCta.astro';
 import ServiceCarousel from '../components/ServiceCarousel.astro';
 import type { projectPhotos } from '../project-photos';
 
-const description = 'From kitchen and bathroom renovations to drywall repairs, painting and tilework, we help make your home more functional, comfortable, and personal.';
+const description =
+  'From kitchen and bathroom renovations to drywall repairs, painting and tilework, we help make your home more functional, comfortable, and personal.';
+const hammerIcon = 'm12 11-8 8a2 2 0 0 0 3 2l8-8M12 11l-2-2 2-2-3-3a7 7 0 0 1 8 1l4 4-4 4-2-2-2 2Z';
+const layersIcon = 'm12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5';
 const services = [
   {
     category: 'Renovations',
@@ -15,11 +16,23 @@ const services = [
     photoIds: ['0024', '0039', '0048', '0025', '0032', '0044'],
     copy: 'Thoughtful renovations and repairs that bring new life to the spaces you use every day.',
     items: [
-      'Kitchen renovations',
-      'Bathroom renovations',
-      'Living room improvements',
-      'Bedroom improvements',
-      'Repairs and interior finishes',
+      {
+        label: 'Kitchen renovations',
+        path: 'M3 12h18M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M4 8l16-4M10 6.5l-.3-1.2a2 2 0 0 1 3.9-1l.3 1.2',
+      },
+      {
+        label: 'Bathroom renovations',
+        path: 'M2 12h20M4 12V5a2 2 0 0 1 4 0l1 1M7 7l3-2M4 12v4a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-4M7 19l-1 2m11-2 1 2',
+      },
+      {
+        label: 'Living room improvements',
+        path: 'M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M12 6v9M4 20v-2m16 2v-2M2 13a2 2 0 1 1 4 0v2h12v-2a2 2 0 1 1 4 0v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z',
+      },
+      {
+        label: 'Bedroom improvements',
+        path: 'M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 5v6M2 20v-6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v6M2 18h20',
+      },
+      { label: 'Repairs and interior finishes', path: hammerIcon },
     ],
   },
   {
@@ -28,14 +41,34 @@ const services = [
     title: 'Drywall, Spackle & Painting',
     photoIds: ['0035', '0033', '0023', '0055'],
     copy: "From damaged walls to the final coat of paint, we help restore and refresh your home's interior surfaces.",
-    items: ['Drywall repair', 'Spackling and surface preparation', 'Interior painting', 'Finishing touches'],
+    items: [
+      { label: 'Drywall repair', path: 'M4 3h16v18H4ZM12 3l-2 6 4 3-3 5 1 4' },
+      {
+        label: 'Spackling and surface preparation',
+        path: 'm4 4 12 3-4 6-4 1-1 4-3 3-2-2 3-3 1-4-2-3ZM6 12l6 1',
+      },
+      {
+        label: 'Interior painting',
+        path: 'M4 3h14a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm15 3h2v6l-9 2v3m-2 0h4v5h-4Z',
+      },
+      {
+        label: 'Finishing touches',
+        path: 'M10 2c0 6-2 8-8 8 6 0 8 2 8 8 0-6 2-8 8-8-6 0-8-2-8-8Zm8 12v8m-4-4h8',
+      },
+    ],
     problems: [
-      { label: 'Moisture-related damage', path: 'M7 5c-2 3-4 5-4 7a4 4 0 0 0 8 0c0-2-2-4-4-7ZM13 8l2-4c1 4 6 7 6 11a6 6 0 0 1-10 4.5' },
+      {
+        label: 'Moisture-related damage',
+        path: 'M7 5c-2 3-4 5-4 7a4 4 0 0 0 8 0c0-2-2-4-4-7ZM13 8l2-4c1 4 6 7 6 11a6 6 0 0 1-10 4.5',
+      },
       { label: 'Settlement cracks', path: 'M3 12h4l3-6 4 12 3-6h4' },
       { label: 'Rodent-related damage', path: 'M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0ZM12 6v4' },
-      { label: 'Everyday wear and tear', path: 'm12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5' },
-      { label: 'Accidental wall damage', path: 'm12 11-8 8a2 2 0 0 0 3 2l8-8M12 11l-2-2 2-2-3-3a7 7 0 0 1 8 1l4 4-4 4-2-2-2 2Z' },
-      { label: 'Anchor and doorknob holes', path: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z' },
+      { label: 'Everyday wear and tear', path: layersIcon },
+      { label: 'Accidental wall damage', path: hammerIcon },
+      {
+        label: 'Anchor and doorknob holes',
+        path: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
+      },
     ],
   },
   {
@@ -44,82 +77,123 @@ const services = [
     title: 'Ceramic Tile & Flooring',
     photoIds: ['0031', '0042', '0041', '0045', '0026'],
     copy: 'Practical surfaces and carefully finished details that complement the character of your home.',
-    items: ['Ceramic tilework', 'Flooring improvements', 'Interior surface finishes'],
+    items: [
+      {
+        label: 'Ceramic tilework',
+        path: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm7 0v18M3 12h18',
+      },
+      { label: 'Flooring improvements', path: layersIcon },
+      {
+        label: 'Interior surface finishes',
+        path: 'm3 7 4-4a1 1 0 0 1 1.4 0L21 15.6a1 1 0 0 1 0 1.4l-4 4a1 1 0 0 1-1.4 0L3 8.4A1 1 0 0 1 3 7Zm6-3-2 2m5 1-2 2m5 1-2 2m5 1-2 2',
+      },
+    ],
   },
 ] satisfies { photoIds: (keyof typeof projectPhotos)[]; [key: string]: unknown }[];
 ---
+
 <BaseLayout title="Services | Sjimnz Construction LLC" description={description}>
   <header class="interior-hero services-hero">
     <p class="eyebrow section-label">Our services</p>
     <div class="hero-columns">
-      <h1>Better spaces.<br />Down to the details.</h1>
+      <h1>
+        Better spaces.
+        <br />
+        Down to the details.
+      </h1>
       <p class="section-copy">{description}</p>
     </div>
   </header>
-  {services.map((service) => {
-    const estimate = (
-      <a
-        class="editorial-button editorial-button--primary"
-        href={WHATSAPP_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Request an estimate for ${service.title} on WhatsApp`}
-      >
-        Request an estimate
-        <EditorialButtonArrow />
-      </a>
-    );
-
-    return (
-      <section id={service.id} class:list={['service-row', {
-        'service-row--with-problems': service.problems,
-      }]}>
-        <div class="service-title">
-          <p class="eyebrow section-label">{service.category}</p>
-          <h2 id={`${service.id}-title`}>{service.title}</h2>
+  {services.map((service) => (
+    <section
+      id={service.id}
+      class:list={[
+        'service-row',
+        {
+          'service-row--with-problems': service.problems,
+        },
+      ]}
+    >
+      <div class="service-title" data-reveal="up">
+        <p class="eyebrow section-label">{service.category}</p>
+        <h2 id={`${service.id}-title`}>{service.title}</h2>
+      </div>
+      <ServiceCarousel
+        className="service-photo"
+        labelId={`${service.id}-title`}
+        photoIds={service.photoIds}
+        priority={service.id === 'renovations'}
+      />
+      <div class="service-details">
+        <p class="section-copy">{service.copy}</p>
+        <h3>What we can help with</h3>
+        <ul role="list">
+          {service.items.map((item) => (
+            <li>
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d={item.path} />
+              </svg>
+              <span>{item.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {service.problems && (
+        <div class="drywall-problems">
+          <p class="eyebrow section-label">Common drywall problems</p>
+          <h3>What can we repair?</h3>
+          <ul role="list">
+            {service.problems.map((problem) => (
+              <li>
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={problem.path} />
+                </svg>
+                {problem.label}
+              </li>
+            ))}
+          </ul>
         </div>
-        <ServiceCarousel className="service-photo" labelId={`${service.id}-title`} photoIds={service.photoIds} />
-        <div class="service-details">
-          <p class="section-copy">{service.copy}</p>
-          <h3>What we can help with</h3>
-          <ul role="list">{service.items.map(item => <li>{item}</li>)}</ul>
-          {!service.problems && estimate}
-        </div>
-        {service.problems && (
-          <>
-            <div class="drywall-problems">
-              <p class="eyebrow section-label">Common drywall problems</p>
-              <h3>What can we repair?</h3>
-              <ul role="list">
-                {service.problems.map(problem => (
-                  <li>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d={problem.path} />
-                    </svg>
-                    {problem.label}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            {estimate}
-          </>
-        )}
-      </section>
-    );
-  })}
+      )}
+    </section>
+  ))}
   <FinalCta
     variant="editorial"
     label="Let's plan your project"
     description="Tell us what your home needs. We'll help you take the next step."
-  >Ready to make a change?</FinalCta>
+  >
+    Ready to make a change?
+  </FinalCta>
 </BaseLayout>
 
 <style>
-  .services-hero, .service-row {
+  .services-hero,
+  .service-row {
     padding: clamp(36px, 4.45vw, 64px) var(--content-gutter);
   }
 
-  .services-hero { padding-block-end: clamp(32px, 3.6vw, 52px); }
+  .services-hero {
+    padding-block-end: clamp(32px, 3.6vw, 52px);
+  }
 
   .services-hero .section-label {
     margin-bottom: clamp(16px, 1.65vw, 24px);
@@ -143,14 +217,20 @@ const services = [
 
   .service-row {
     display: grid;
-    grid-template-areas: "photo title" "photo details";
+    grid-template-areas: 'photo title' 'photo details';
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px clamp(28px, 4.45vw, 64px);
+    padding-block-end: clamp(28px, 4vw, 56px);
     background: var(--surface-tinted);
   }
 
-  .service-title { grid-area: title; align-self: end; }
-  .service-title .section-label { margin-bottom: 12px; }
+  .service-title {
+    grid-area: title;
+    align-self: end;
+  }
+  .service-title .section-label {
+    margin-bottom: 12px;
+  }
 
   .service-row h2 {
     max-width: 20ch;
@@ -163,8 +243,13 @@ const services = [
     align-self: center;
   }
 
-  .service-details { grid-area: details; }
-  .service-details .section-copy { max-width: 48ch; line-height: 1.6; }
+  .service-details {
+    grid-area: details;
+  }
+  .service-details .section-copy {
+    max-width: 48ch;
+    line-height: 1.6;
+  }
 
   .service-details h3 {
     margin: 16px 0 0;
@@ -172,41 +257,11 @@ const services = [
     font-weight: 600;
   }
 
-  .service-details ul { list-style: none; padding: 0; margin: 4px 0 0; }
-
-  .service-details li {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    padding-block: 12px;
-    border-bottom: 1px solid var(--divider);
-    font-size: 15px;
-    line-height: 1.4;
-  }
-
-  .service-details li::before {
-    content: '';
-    flex: none;
-    width: 5px;
-    height: 9px;
-    border: solid var(--accent);
-    border-width: 0 1.5px 1.5px 0;
-    transform: rotate(45deg);
-  }
-
-  .service-details .editorial-button { margin-top: 20px; }
-
-  .service-row .editorial-button:focus-visible {
-    outline-color: var(--charcoal);
-    outline-offset: 4px;
-  }
-
   .service-row--with-problems {
     grid-template-areas:
-      "title photo"
-      "details photo"
-      "problems problems"
-      "estimate estimate";
+      'title photo'
+      'details photo'
+      'problems problems';
     background: var(--canvas);
   }
 
@@ -223,12 +278,12 @@ const services = [
     font-size: clamp(22px, 2.1vw, 30px);
     font-weight: 600;
     line-height: 1.15;
-    letter-spacing: -.025em;
+    letter-spacing: -0.025em;
   }
 
+  .service-details ul,
   .drywall-problems ul {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px 16px;
     list-style: none;
     margin: 20px 0 0;
@@ -238,37 +293,64 @@ const services = [
     line-height: 1.4;
   }
 
+  .service-details ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .drywall-problems ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .service-details li svg,
   .drywall-problems svg {
     display: block;
     margin-bottom: 8px;
     color: var(--accent);
   }
 
-  .service-row--with-problems > .editorial-button {
-    grid-area: estimate;
-    justify-self: start;
-    margin-top: 4px;
-  }
-
   @media (max-width: 1023px) {
-    .drywall-problems ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .drywall-problems ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (max-width: 767px) {
-    .services-hero .hero-columns { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .services-hero h1 { font-size: clamp(30px, 8.72vw, 42px); }
+    .services-hero .hero-columns {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .services-hero h1 {
+      font-size: clamp(30px, 8.72vw, 42px);
+    }
 
     .service-row {
-      grid-template-areas: "title" "photo" "details";
+      grid-template-areas: 'title' 'photo' 'details';
       grid-template-columns: minmax(0, 1fr);
     }
 
     .service-row--with-problems {
-      grid-template-areas: "title" "photo" "details" "problems" "estimate";
+      grid-template-areas: 'title' 'photo' 'details' 'problems';
+    }
+  }
+
+  @media (max-width: 519px) {
+    .service-details ul {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 12px;
+    }
+    .service-details li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .service-details li svg {
+      flex: none;
+      margin-bottom: 0;
     }
   }
 
   @media (max-width: 359px) {
-    .drywall-problems ul { grid-template-columns: minmax(0, 1fr); }
+    .drywall-problems ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

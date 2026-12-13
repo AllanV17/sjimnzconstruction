@@ -1,0 +1,120 @@
+---
+interface Props {
+  titleId: string;
+}
+
+const { titleId } = Astro.props;
+---
+
+<dialog class="gallery-viewer" aria-labelledby={titleId}>
+  <div class="viewer-header">
+    <h3 id={titleId}>Project photos</h3>
+    <form method="dialog">
+      <button type="submit" autofocus>
+        Close
+      </button>
+    </form>
+  </div>
+  <img class="viewer-image" alt="" decoding="async" draggable="false" />
+  <div class="viewer-controls">
+    <button type="button" data-step="-1" aria-label="Previous photograph">
+      ←
+    </button>
+    <p class="viewer-position" aria-hidden="true"></p>
+    <p class="visually-hidden viewer-description" role="status"></p>
+    <button type="button" data-step="1" aria-label="Next photograph">
+      →
+    </button>
+  </div>
+</dialog>
+
+<style>
+  .gallery-viewer {
+    width: min(800px, calc(100% - 24px));
+    max-height: calc(100dvh - 24px);
+    padding: clamp(12px, 2vw, 24px);
+    border: 1px solid var(--divider-on-dark);
+    border-radius: var(--card-radius);
+    background: var(--charcoal);
+    color: var(--ivory);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity var(--transition-duration) var(--interaction-ease),
+      display var(--transition-duration) allow-discrete,
+      overlay var(--transition-duration) allow-discrete;
+  }
+  .gallery-viewer[open] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .gallery-viewer::backdrop {
+    background: rgb(15 17 14 / 80%);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity var(--transition-duration) var(--interaction-ease),
+      display var(--transition-duration) allow-discrete,
+      overlay var(--transition-duration) allow-discrete;
+  }
+  .gallery-viewer[open]::backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  @starting-style {
+    .gallery-viewer[open],
+    .gallery-viewer[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  .viewer-header,
+  .viewer-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .viewer-header h3 {
+    margin: 0;
+    font-size: clamp(18px, 2vw, 24px);
+  }
+  .viewer-image {
+    width: 100%;
+    height: auto;
+    max-height: min(64dvh, 680px);
+    margin-block: 12px;
+    object-fit: contain;
+    touch-action: pan-y pinch-zoom;
+  }
+  button {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 14px;
+    border: 1px solid #bcbab0;
+    border-radius: 999px;
+    background: var(--ivory);
+    color: var(--charcoal);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition:
+      border-color var(--interaction-duration) var(--interaction-ease),
+      opacity var(--interaction-duration) var(--interaction-ease);
+  }
+  button:enabled:active {
+    border-color: var(--accent);
+  }
+  @media (hover: hover) {
+    button:enabled:hover {
+      border-color: var(--accent);
+    }
+  }
+  button:focus-visible {
+    outline: 3px solid var(--ivory);
+    outline-offset: 3px;
+  }
+  .viewer-controls button:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+</style>

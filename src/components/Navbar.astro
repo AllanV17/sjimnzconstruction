@@ -7,7 +7,12 @@ const base = import.meta.env.BASE_URL;
 <header class="site-header">
   <div class="navbar">
     <a class="brand" href={`${base}`}>
-      <img src={`${base}images/brand/logo-blanco.svg`} alt="Sjimnz Construction LLC home" width="1178" height="563" />
+      <img
+        src={`${base}images/brand/white-logo.svg`}
+        alt="Sjimnz Construction LLC home"
+        width="1178"
+        height="563"
+      />
     </a>
 
     <nav class="desktop-nav" aria-label="Main navigation">
@@ -18,7 +23,7 @@ const base = import.meta.env.BASE_URL;
 
     <details class="mobile-menu">
       <summary aria-label="Main menu">
-        <img src={`${base}images/menu.svg`} alt="" width="22" height="15.5" />
+        <img src={`${base}images/menu-icon.svg`} alt="" width="22" height="15.5" />
       </summary>
       <nav aria-label="Mobile navigation">
         <NavLinks />
@@ -29,3 +34,15 @@ const base = import.meta.env.BASE_URL;
     </details>
   </div>
 </header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu')!;
+  const summary = menu.querySelector('summary')!;
+
+  // Match keyboard dismissal to the native summary's disclosure behavior.
+  menu.addEventListener('keydown', (event) => {
+    if (!menu.open || event.key !== 'Escape') return;
+    menu.open = false;
+    summary.focus();
+  });
+</script>

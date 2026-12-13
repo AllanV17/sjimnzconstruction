@@ -10,11 +10,17 @@ interface Props {
 const { label, description, variant = 'estimate' } = Astro.props;
 const editorial = variant === 'editorial';
 ---
-<section class:list={['final-cta', { 'final-cta--editorial': editorial }]} aria-labelledby="contact-title">
+
+<section
+  class:list={['final-cta', { 'final-cta--editorial': editorial }]}
+  aria-labelledby="contact-title"
+>
   <div class="cta-layout">
     <div class="cta-message">
       <p class="eyebrow section-label">{label}</p>
-      <h2 id="contact-title"><slot /></h2>
+      <h2 id="contact-title">
+        <slot />
+      </h2>
       <p class="section-copy">{description}</p>
     </div>
     {!editorial && (
@@ -32,7 +38,17 @@ const editorial = variant === 'editorial';
         </a>
         <div class="cta-call">
           <a class="contact-phone" href={PHONE_URL}>
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
               <path d="M3 2h4l2 5-3 2a15 15 0 0 0 9 9l2-3 5 2v4a1 1 0 0 1-1 1C10.5 22 2 13.5 2 3a1 1 0 0 1 1-1Z" />
             </svg>
             <span>
