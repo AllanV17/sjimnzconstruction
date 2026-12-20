@@ -6,7 +6,7 @@ interface Props {
 const { titleId } = Astro.props;
 ---
 
-<dialog class="gallery-viewer" aria-labelledby={titleId}>
+<dialog class="gallery-viewer" aria-labelledby={titleId} aria-describedby={`${titleId}-help`}>
   <div class="viewer-header">
     <h3 id={titleId}>Project photos</h3>
     <form method="dialog">
@@ -15,7 +15,13 @@ const { titleId } = Astro.props;
       </button>
     </form>
   </div>
-  <img class="viewer-image" alt="" decoding="async" draggable="false" />
+  <p class="visually-hidden" id={`${titleId}-help`}>
+    Double-click or double-tap the photo to toggle zoom, or pinch to adjust it. Drag to move a
+    zoomed photo. Use plus and minus to change zoom, and zero to reset it.
+  </p>
+  <div class="viewer-stage">
+    <img class="viewer-image" alt="" decoding="async" draggable="false" />
+  </div>
   <div class="viewer-controls">
     <button type="button" data-step="-1" aria-label="Previous photograph">
       ←
@@ -31,7 +37,8 @@ const { titleId } = Astro.props;
 <style>
   .gallery-viewer {
     width: min(800px, calc(100% - 24px));
-    max-height: calc(100dvh - 24px);
+    height: min(850px, calc(100dvh - 24px), calc(64dvh + 152px));
+    max-height: none;
     padding: clamp(12px, 2vw, 24px);
     border: 1px solid var(--divider-on-dark);
     border-radius: var(--card-radius);
@@ -45,6 +52,9 @@ const { titleId } = Astro.props;
       overlay var(--transition-duration) allow-discrete;
   }
   .gallery-viewer[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    row-gap: 12px;
     opacity: 1;
     pointer-events: auto;
   }
@@ -78,13 +88,38 @@ const { titleId } = Astro.props;
     margin: 0;
     font-size: clamp(18px, 2vw, 24px);
   }
+  .viewer-position {
+    flex: 1;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .viewer-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    overflow: clip;
+    touch-action: none;
+    user-select: none;
+  }
   .viewer-image {
-    width: 100%;
+    flex: none;
+    width: auto;
     height: auto;
-    max-height: min(64dvh, 680px);
-    margin-block: 12px;
+    max-width: 100%;
+    max-height: 100%;
     object-fit: contain;
-    touch-action: pan-y pinch-zoom;
+  }
+  @media (any-pointer: fine) {
+    .viewer-stage {
+      cursor: zoom-in;
+    }
+    .viewer-stage[data-zoomed] {
+      cursor: grab;
+    }
+    .viewer-stage[data-zoomed]:active {
+      cursor: grabbing;
+    }
   }
   button {
     min-width: 44px;

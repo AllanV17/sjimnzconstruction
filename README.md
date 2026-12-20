@@ -35,6 +35,8 @@ npm run preview
 
 Cada push a `main` activa el flujo de GitHub Actions que compila el sitio y publica el resultado de `dist/` en GitHub Pages. [Flujo de despliegue](.github/workflows/deploy.yml) · [Sitio publicado](https://allanv17.github.io/sjimnzconstruction/)
 
+Astro genera la página de error en `dist/404.html`. GitHub Pages la detecta en la raíz del artefacto publicado. Para publicar en la raíz del dominio en Apache, compilar con `base: '/'` y el `site` de producción, y configurar `ErrorDocument 404 /404.html` en el sitio virtual o en el `.htaccess` existente si admite la directiva. Apache usará el documento internamente y conservará el estado HTTP 404. Después de publicar, comprobar una ruta inexistente anidada y verificar que devuelve ese estado con la página personalizada.
+
 Al confirmar el dominio definitivo, actualizar `site` y `base` en `astro.config.mjs` y verificar el canonical, Open Graph, JSON-LD, `sitemap.xml` y `robots.txt` en el host. La ruta de proyecto actual sirve el sitemap bajo el prefijo. La raíz del host gobierna `robots.txt`.
 
 La arquitectura compartida, la procedencia de las fotografías y la decisión de sustituir el formulario por enlaces de contacto directo están documentados en el [contexto del proyecto](PROJECT_CONTEXT.md).

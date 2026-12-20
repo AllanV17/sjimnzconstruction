@@ -1,3 +1,7 @@
+export function photoSwipeStep(dx: number, dy: number) {
+  return Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : -1) : 0;
+}
+
 export function listenForPhotoSwipe(surface: HTMLElement, move: (step: number) => void) {
   let start: { id: number; x: number; y: number } | undefined;
   let suppressClick = false;
@@ -25,7 +29,8 @@ export function listenForPhotoSwipe(surface: HTMLElement, move: (step: number) =
     start = undefined;
     if (Math.hypot(dx, dy) >= 10) suppressClick = true;
     // Vertical movement belongs to page scrolling.
-    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
+    const step = photoSwipeStep(dx, dy);
+    if (step) move(step);
   });
 
   // Keyboard and assistive technology activation can occur without a pointer.

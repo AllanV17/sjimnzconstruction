@@ -1,4 +1,4 @@
-import { listenForPhotoSwipe } from './photo-swipe';
+import { initPhotoViewerGestures } from './photo-viewer-gestures';
 
 interface Photo {
   src: string;
@@ -26,6 +26,7 @@ export function fadePhotoChange(element: HTMLElement) {
 }
 
 export function initPhotoViewer(dialog: HTMLDialogElement, onClose?: (index: number) => void) {
+  const stage = dialog.querySelector<HTMLElement>('.viewer-stage')!;
   const image = dialog.querySelector<HTMLImageElement>('.viewer-image')!;
   const position = dialog.querySelector<HTMLElement>('.viewer-position')!;
   const description = dialog.querySelector<HTMLElement>('.viewer-description')!;
@@ -34,8 +35,10 @@ export function initPhotoViewer(dialog: HTMLDialogElement, onClose?: (index: num
   let current = 0;
   let requested = 0;
   let revision = 0;
+  const gestures = initPhotoViewerGestures(stage, image, move);
 
   function showPhoto(index: number) {
+    gestures.reset();
     current = index;
     const photo = photos[current];
     image.width = photo.width;
@@ -71,13 +74,19 @@ export function initPhotoViewer(dialog: HTMLDialogElement, onClose?: (index: num
     button.addEventListener('click', () => move(Number(button.dataset.step)));
   });
   dialog.addEventListener('keydown', (event) => {
+    gestures.handleZoomKey(event);
     if (photos.length < 2 || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
     event.preventDefault();
     event.stopPropagation();
     move(event.key === 'ArrowLeft' ? -1 : 1);
   });
-  listenForPhotoSwipe(image, move);
-  dialog.addEventListener('close', () => onClose?.(current));
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    revision++;
+    gestures.reset();
+    photos = [];
+    onClose?.(current);
+  });
 
   return function open(collection: readonly Photo[], index: number, opener: HTMLElement) {
     if (dialog.open || !collection[index]) return;
