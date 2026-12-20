@@ -111,6 +111,7 @@ const photos = photoIds.map((id) => projectPhotos[id]);
     }));
     const trigger = frame.querySelector<HTMLButtonElement>('[data-open-photo]')!;
     const dialog = carousel.querySelector<HTMLDialogElement>('dialog')!;
+    // Resume the carousel on the photograph last shown in its viewer.
     const openViewer = initPhotoViewer(dialog, showSlide);
     const controls = carousel.querySelector<HTMLElement>('[data-controls]')!;
     const bars = [...controls.querySelectorAll('.carousel-progress span')];
@@ -118,6 +119,7 @@ const photos = photoIds.map((id) => projectPhotos[id]);
     const next = controls.querySelector<HTMLButtonElement>('[data-next]')!;
     const status = carousel.querySelector<HTMLElement>('[data-carousel-status]')!;
     let current = 0;
+    // Accumulate rapid input while the visible slide waits for decoding.
     let requested = 0;
 
     function describeSlide() {

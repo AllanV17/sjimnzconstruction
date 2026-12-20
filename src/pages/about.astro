@@ -1,5 +1,6 @@
 ---
-const destination = import.meta.env.BASE_URL + 'our-work/';
+const base = import.meta.env.BASE_URL;
+const destination = base + 'our-work/';
 ---
 
 <!doctype html>
@@ -10,6 +11,7 @@ const destination = import.meta.env.BASE_URL + 'our-work/';
     <meta http-equiv="refresh" content={`0;url=${destination}`} />
     <meta name="robots" content="noindex" />
     <link rel="canonical" href={new URL(destination, Astro.site)} />
+    <link rel="icon" href={`${base}images/brand/favicon.ico`} sizes="16x16 32x32 48x48" />
     <title>Our Work | Sjimnz Construction LLC</title>
   </head>
   <body>

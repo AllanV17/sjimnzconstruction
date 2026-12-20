@@ -141,6 +141,7 @@ export function initPhotoViewerGestures(
     const point = pointOf(event);
     if (dragged || distance(origin, point) >= DRAG_THRESHOLD) {
       lastTap = undefined;
+      // A drag pans the zoomed image. Only an unzoomed swipe changes photographs.
       const step = scale === 1 && photoSwipeStep(point.x - origin.x, point.y - origin.y);
       if (step) move(step);
       return;

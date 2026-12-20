@@ -6,6 +6,8 @@ El cliente aprobó Home, About, Services y Contact Us para la presentación de a
 
 ## Versión comercial
 
+La v1.1.0 incorpora la 404 personalizada y la fotografía ilustrativa de «What we do». La revisión de entrega conserva la interfaz aprobada y documenta la coordinación entre carrusel, visor y gestos. El perfil comercial se compila en la raíz del dominio desde `astro.production.config.mjs`. Desarrollo y GitHub Pages siguen usando `astro.config.mjs`.
+
 El sitio presenta Home, Services, Our Work y Contact Us. Our Work incorpora la presentación de la empresa y la galería. About permanece como ruta de redirección. La referencia visual sigue siendo la composición aprobada por el cliente.
 
 ## Arquitectura
@@ -48,7 +50,6 @@ El responsable del proyecto aprobó definitivamente la paleta actual, incluido e
 
 | Página   | Ubicación                            | IDs en orden                       |
 | -------- | ------------------------------------ | ---------------------------------- |
-| Home     | What we do                           | 0052                               |
 | Home     | Tarjetas de drywall y revestimientos | 0035, 0031                         |
 | Services | Kitchen & Bathroom Renovations       | 0024, 0039, 0048, 0025, 0032, 0044 |
 | Services | Drywall, Spackle & Painting          | 0035, 0033, 0023, 0055             |
@@ -57,6 +58,8 @@ El responsable del proyecto aprobó definitivamente la paleta actual, incluido e
 | Our Work | Kitchens                             | 0024, 0053, 0039, 0048             |
 | Our Work | Bathrooms                            | 0025, 0032, 0044, 0026, 0045       |
 | Our Work | Interiors                            | 0031, 0042, 0052, 0035, 0033       |
+
+La sección «What we do» de Home usa `public/images/residential-interior-warm.webp` (1200 × 900 px), optimizada a partir del PNG adjunto por el usuario. Es una imagen ilustrativa sin atribución a obras de Sjimnz Construction LLC.
 
 | ID de origen | Archivo web anterior                                      | Archivo publicado                                 |
 | ------------ | --------------------------------------------------------- | ------------------------------------------------- |
@@ -119,7 +122,9 @@ Contact Us ofrece WhatsApp, llamada y correo. Los botones «Call us» y «Send a
 
 `BaseLayout.astro` genera canonical y Open Graph para las cuatro páginas. Home declara el negocio en JSON-LD con los datos de `src/contact.ts`. `src/site-pages.ts` alimenta la navegación y el sitemap. About conserva su redirección HTML con canonical de Our Work y `noindex`.
 
-`astro.config.mjs` apunta a `https://allanv17.github.io/sjimnzconstruction/`. El build incluye `sitemap.xml` y `robots.txt`. En un sitio de proyecto, GitHub Pages sirve ambos dentro del prefijo. Los robots consultan `/robots.txt` en la raíz del host. Mientras se use el prefijo, se puede enviar el sitemap desde una propiedad verificada de Search Console. Al confirmar el dominio comercial, actualizar `site` y `base`, configurar el host y volver a comprobar las rutas absolutas y la raíz. [Referencia de Google sobre robots.txt](https://support.google.com/webmasters/answer/6062598?hl=en)
+`astro.config.mjs` apunta a `https://allanv17.github.io/sjimnzconstruction/`. En GitHub Pages el sitemap queda bajo el prefijo y los robots solo consultan `/robots.txt` en la raíz del host. El perfil comercial usa `https://www.sjimnzconstruction.com` como origen canónico y genera ambos archivos en la raíz. Se verificó que el sitio público responde con y sin `www`. Quedan pendientes la redirección permanente de la variante sin `www` y la configuración del documento de error en el host comercial. [Referencia de Google sobre robots.txt](https://support.google.com/webmasters/answer/6062598?hl=en)
+
+La 404 declara `noindex` y usa rutas absolutas desde la raíz o desde el prefijo del build correspondiente. El sitemap contiene solo las cuatro páginas públicas. `/about/` conserva su redirección y `noindex`. Consultar el [procedimiento de despliegue](README.md#despliegue) para servir el documento de error con HTTP 404.
 
 ## Carga y privacidad
 
@@ -127,12 +132,12 @@ Inter e IBM Plex Mono se sirven localmente con `font-display: swap`. Solo Inter 
 
 El sitio estático usa enlaces directos a WhatsApp y Google Maps y destinos nativos para teléfono y correo. Se comprobó que las cuatro páginas no generan solicitudes a terceros al cargarse. El código del sitio no utiliza cookies, almacenamiento web, formularios, analítica ni contenido incrustado. WhatsApp y Maps aplican sus propias políticas al abrirlos. Queda por confirmar la información de privacidad del alojamiento definitivo y el tratamiento de los datos que la empresa reciba por esos canales.
 
-## Validación de entrega
+## Validación de entrega v1.1.0
 
-La compilación de entrega se revisó en Chromium a 1440, 768, 390 y 320 px. La matriz de 16 combinaciones pasó las reglas WCAG A y AA ejecutadas por axe. Se verificaron el teclado y el foco, la preferencia de movimiento reducido, los carruseles, los filtros, el visor y su respaldo sin JavaScript, los gestos a 390 y 320 px, la redirección de About y los destinos de contacto. Los canales externos se comprobaron por sus destinos.
+El sitio extraído del ZIP se sirvió por HTTP y se revisó en Chromium a 1440, 768, 390 y 320 px. Axe no encontró infracciones A o AA en las 20 combinaciones de página y ancho ni en las pruebas del visor abierto de Services y Our Work. Se verificaron el teclado y el foco, el movimiento reducido, los carruseles, la galería, los filtros, el visor, el zoom y los gestos a 390 y 320 px. También se comprobaron el respaldo sin JavaScript, la redirección de About, su favicon y los destinos de teléfono, correo, WhatsApp y Maps.
 
-`npm run format:check`, `npm run check`, `tsc --noEmit` y `npm run build` completaron correctamente. `npm audit --omit=dev` señaló cuatro entradas moderadas en la cadena de Astro, SVGO y su analizador CSS. La corrección automática propuesta cambia la versión mayor de Astro, por lo que queda pendiente una actualización compatible.
+`npm run format:check`, `npm run check`, `npx tsc --noEmit`, `npm run build` y `npm run build:production` completaron correctamente. Se actualizó la dependencia transitiva `semver` de 7.8.5 a 7.8.6. `npm audit` dejó cuatro entradas moderadas en la cadena Astro, SVGO y el analizador CSS. La corrección automática propuesta cambia la versión mayor de Astro.
 
-Lighthouse 13.8.0 en el build local dio 100 en accesibilidad, buenas prácticas y SEO en las cuatro páginas y los dos perfiles. En rendimiento móvil, Home obtuvo 94, Services 97, Our Work 99 y Contact Us 100. Las cuatro páginas obtuvieron 100 en escritorio.
+Lighthouse 13.8.0 midió 100 en accesibilidad y buenas prácticas para las cinco páginas en móvil y escritorio. Las cuatro páginas públicas obtuvieron 100 en SEO y el documento 404 obtuvo 66 por su `noindex` intencional. El rendimiento en escritorio fue 100 en las cinco páginas. En móvil fue 91 en Home, 96 en Services, 99 en Our Work y 100 en Contact Us y en el documento 404. Lighthouse midió `/404.html` directamente. La respuesta HTTP 404 se comprobó en una ruta inexistente anidada.
 
-El cliente debe confirmar el dominio final y la procedencia y agrupación de las fotografías por proyecto.
+El cliente debe confirmar la procedencia y agrupación de las fotografías por proyecto.

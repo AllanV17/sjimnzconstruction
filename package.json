@@ -1,11 +1,12 @@
 {
   "name": "sjimnzconstruction",
-  "version": "0.1.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:production": "astro build --config astro.production.config.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "format": "prettier --write .",
